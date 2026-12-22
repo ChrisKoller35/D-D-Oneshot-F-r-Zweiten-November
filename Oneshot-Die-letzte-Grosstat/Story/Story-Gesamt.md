@@ -1,16 +1,6 @@
 # Story-Gesamt: Die letzte Großtat
 
-Die komplette Geschichte in Reihenfolge. Zu jedem Abschnitt steht,
-**welcher Block in welchem Ordner liegt**. Details und die 3–4
-Szenarien pro Abschnitt stehen in den Kapiteln unter `Story/Erzaehler/`.
-
-**Alle Gegner stammen aus dem Monsterhandbuch (2024) und aus Monsters
-of the Multiverse** (Höllenfeuer-Maschine, Feuerriese, Kriegspriester, Fäulnistroll, junge rote Drachen,
-Greif, uralte Silberdrachin, Goblins, Hobgoblins, Orks, Worgs,
-Bugbear-Pirscher, Hobgoblin-Verwüster, Gehörnter Teufel). Nichts ist
-erfunden – nur die Namen und die Begegnungen drumherum. **Der
-Anführer der Horde ist Kazzamir, der Gehörnte** – ein Gehörnter
-Teufel, HG 11 (→ `Feinde/Kazzamir-der-Gehoernte/`).
+<img class="map" src="Karten/04-Region-Nordgar.jpg" alt="Nordgar">
 
 ---
 
@@ -37,8 +27,7 @@ Nordgar stand nicht allein. Im Sommer schickten die Nachbarn, was sie
 entbehren konnten: aus **Sildoras** im Süden kamen die **Sonnenlanzen**,
 dreihundert Reiter in roten Mänteln; aus der Zwergenfeste **Dhurgan** im
 Westgebirge die **Hammergarde** mit ihren schweren Armbrüsten; von den
-Goliath-Clans des Hochlands **Skarn** ein Dutzend Träger, die Leitern und
-Verwundete schleppen, als wögen sie nichts; zuletzt, als die Horde schon
+Goliath-Clans des Hochlands **Skarn** ein Dutzend Träger; zuletzt, als die Horde schon
 zurückwich, die **Grünpfeile** aus dem Waldreich **Thalvien**. Zusammen
 sind sie ein Viertel des Heeres, und alle gehorchen Marschallin Hedda.
 
@@ -48,9 +37,7 @@ der letzten Burg vor dem Pass, begonnen beim
 ersten Sonnenstrahl und früh gewonnen – mit den Helden in vorderster
 Reihe (das wird erzählt, nicht gespielt). Viel wurde gewonnen; die Burg
 selbst ist fast unversehrt, und seit dem Morgen richtet sich das Heer
-darin und rundherum ein. Morgen fällt die Entscheidung. Die Helden und ihr Gefährte
-**Milo Klee** (→ `NPC/Milo-Klee/`) sind die besten
-Klingen, die das Heer hat – und der beste Kessel.
+darin und rundherum ein. Morgen fällt die Entscheidung.
 
 ## Akt 1: Kriegsrat und Siegesfeier (Burg Rabenwacht)
 

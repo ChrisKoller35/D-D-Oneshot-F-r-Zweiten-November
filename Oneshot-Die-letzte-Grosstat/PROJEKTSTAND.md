@@ -1,6 +1,6 @@
 # Projektstand «Die letzte Großtat» – Übergabe
 
-Stand: 2. November 2026 (UTC, nachmittags; Buch Version 81, GitHub main = Projektordner). Diese Datei ist das Gedächtnis des
+Stand: 21. Dezember 2026 (Buch Version 159; GitHub main = Version 81, Projektordner ist voraus). Diese Datei ist das Gedächtnis des
 Projekts in aufgeräumter Form, damit in einem neuen Chat oder Thread sofort
 weitergearbeitet werden kann. Pro Kapitel steht in Abschnitt 4 eine
 **Stand**-Zeile (fertig / in Arbeit / offen) und darunter **Offen**, also die
@@ -63,6 +63,9 @@ diesem Ordner; `Buch.html` ist das daraus gebaute Kampagnenbuch zum Anklicken.
 | Standort einer Hordenkreatur (welcher Turm) | nur die Besatzungstabelle in Kapitel 3 | Werte- und Fähigkeitstexte sagen «ihr Turm / seine Stellung» |
 | Welche Gegner in welchem Kampf (Anzahl, HG, RK, TP, wie ein Ziel fällt) | `Feinde/Uebersicht.md` (Kampfübersicht, seit 1.11.2026 die einzige Seite unter Feinde; bindet `besatzung-felsband` ein) | Orte, Regeln, Karten verweisen; `build.py` leitet alte `Feinde/<Ordner>/`-Verweise auf diese Seite |
 | Werte der NPC | der jeweilige `NPC/…/Stats/` | Kapitel verweisen |
+| W20-Schlachtereignisse | `Feinde/Schlachtmechanik.md` (Block `schlachtmechanik-w20`) | `Zusaetzliches/Kampfliste-W20.md` bindet ein |
+| Pergament-Handout (Gunnar) | `Story/Story-Teil-2-parallel.md` (Block `pergament-handout`) | `Zusaetzliches/Das-Pergament.md` bindet ein |
+| Glückswurf Katze/Burg nach dem Kampf | `Zusaetzliches/Ereignis-in-der-Burg.md` | Story Teil 2 «Kleines Event» verweist |
 | Kettennarben (wer eine trägt) | `Feinde/Uebersicht.md`, Absatz «Kettennarben» | – |
 | Schildträger-Gruppen (RK, TP, Angriff) | `NPC/Soldaten-und-Trupp-Eisenwacht/Stats/Stats.md` | Drachenjagd-Kurzfassung nennt die 65 TP als einzige Ausnahme (Spielregel der Szene) |
 | Hedda und Hauptleute (Werte) | `NPC/Marschallin-Hedda/Stats/`, `NPC/Die-Verbuendeten/Stats/` | Kapitel 4 Szene 3 verweist |
@@ -99,7 +102,7 @@ Kämpfer Stufe 8.
   der Kessel mit dem Hordenlager (Zelte, keine Gebäude), rechts läuft die
   Schlucht offen nach Veldgard aus. Kein Tor, keine Schleuse.
 - **Verbündete** (Christoph, 26.10.2026, in der Ausgangslage): **Sildoras**
-  (Weinland im Süden, die Sonnenlanzen, 300 Reiter in roten Mänteln),
+  (friedliches Land im Süden, seit 16.12.2026 KEIN «Weinland» mehr; die Sonnenlanzen, 300 Reiter in roten Mänteln),
   Zwergenfeste **Dhurgan** (Westgebirge, die Hammergarde, Armbrüste und
   Pioniere), Goliath-Clans vom Hochland **Skarn** (ein Dutzend Träger),
   Waldreich **Thalvien** (Südosten, die Grünpfeile, Bogenschützen).
@@ -125,7 +128,7 @@ Kämpfer Stufe 8.
   in der Stats-Datei, Hinweis in Kapitel 4 Szene 3).
 - **Lenja** (Christoph, 31.10.2026): Zwergin, nur Charakterbeschreibung,
   keine eigenen Werte/Fähigkeiten mehr (Datei nach `_to_delete/`), kein
-  «Atemrhythmus»; Greifen-Werte bleiben in `NPC/Rittmeisterin-Lenja/Stats/`.
+  «Atemrhythmus»; Greifen-Werte stehen seit 30.11. direkt unter dem Titel in `NPC/Rittmeisterin-Lenja/Beschreibung.md` (Stats-Datei in `_to_delete/Lenja-Stats-2026-11-30/`).
 - Völker (Vorschlag, nicht im Buch): Menschen, Zwerge, Goliaths, Halblinge;
   Gnome und Elfen als Einzelfiguren; Orks nur in der Horde.
 
@@ -140,9 +143,9 @@ Besprechungsbüro). Tom und Orvin kommen nur auf Verlangen ins Büro. Bote zur
 Drachin nur auf Nachfrage: Sturmmagier Elion schaltet Nymeria frei. Toms
 Labor liegt im Keller. Neben-NPC eingetragen (Christoph kann streichen): Bote
 Bastian Kolk; Hauptmann Corvin Rask (Trupp Eisenwacht, 8 Meuchler, nimmt die
-linken Türme); Meuchler Jorik (Heddas Sohn), Ilva Kurzschritt, Kessa Vorrin (seit
+linken Türme); Meuchler Torven (Heddas Sohn), Ilva Kurzschritt, Kessa Vorrin (seit
 31.10.2026), Ruben Tal (Skadi seit 31.10.2026 nicht mehr in der Eisenwacht, sondern bei den
-Goliaths aus Skarn); Feier: Koch Melle, Wenzel Brack, Tilda Fenn; Hordenlager: Hauke Dorn,
+Goliaths aus Skarn); Feier: Koch Melle, Wenzel Brack, Tilda Fenn; Hordenlager (seit V119 entfernt): Hauke Dorn,
 Brida Steinhand, Ole Vinter.
 - Stand: **fertig** (Text und Begegnungen), Abnahme der Neben-NPC offen.
 - Offen: Woher kam die Horde? Buch sagt Osten (Felsenpass), Christophs Intro
@@ -614,6 +617,148 @@ API-Schlüssel sind im neuen Projekt noch nicht hinterlegt (Abschnitt 8).
   Glück & Ressourcen, Zauberwirken, Göttliche Macht, dazu Milos Küche.
   Hackbeil und Bratpfanne (nicht auf dem Bogen) gestrichen. (Nymeria-Legende
   und Kazzamir-Hinweis damit nicht mehr bei Milo).
+- **17.11.2026 (Version 107, Thread «Schlachtfeld-Events mit W20 zeigen»):**
+  `Feinde/Schlachtmechanik.md` nach Christophs Vorgaben vereinfacht: 1/2/3
+  = fixer Schaden 5/6/7 ohne Wurf, 4 nur STR DC 13 oder liegend, 5 = 8
+  Schaden im 6-m-Bereich (GES DC 13 halb; 6 m Vorschlag), 7 = zwei kleine
+  Goblins neben dem grossen Ziel, 9 = fix 5 Schaden. V108: 12 = Atempause
+  (ein Held heilt 1W8+3), 13 = Lücke in der Linie (eine Bonusaktion extra,
+  z.B. Trank), 14 = Ölfässer (nur Gorum wirft ein Fass aufs grosse Ziel,
+  nächster Feuerschaden doppelt); V109: 19 Felswurf = fix 10 Schaden, STR DC 13 oder liegend.
+  V110: 16 Sonnenlanzen schützen die Helden, der nächste kleine Wurf
+  (1–4, 7) wird abgewehrt. Tabelle damit komplett abgenommen.
+- **17.11.2026 (Version 111, gleicher Thread): Neuer Bereich NPC → Zusätzliches**
+  (`Zusaetzliches/`, Reihenfolge in build.py): «Kampfliste W20» (bindet
+  Block `schlachtmechanik-w20` aus `Feinde/Schlachtmechanik.md` ein), «Das
+  Pergament» (bindet Block `pergament-handout` aus Story Teil 2 parallel ein)
+  und «Ereignis in der Burg» (neue Quelle: W20-Glückswurf von Ulf beim
+  Tunnel-/Katzen-Event, Stand Thread «Offene Story-Ideen durchdenken»; drei
+  Punkte dort als offen markiert: Monster aus dem Tunnel, Milo in der Burg,
+  Katze sterblich bei 1). Story Teil 2 «Kleines Event» verweist darauf.
+- **17.11.2026 (Version 113): Meuchler Jorik heisst neu Torven** (Heddas Sohn;
+  Eisenwacht-Liste, Story Teil 2 Gorums Probe). Christophs Wunsch.
+- **17.11.2026 (Version 114/116): Gorums Diebes-Emblem** – vor den drei
+  Proben eine Zeile «Wer am Tisch sitzt» mit den vier Meuchlern (Namen
+  fett). Questgeber pro Probe (V114) auf Christophs Wunsch wieder entfernt.
+- **17.11.2026 (Version 117):** Ruben Tal: «War eine Weile beim Zirkus und
+  auch bei der Gilde» (Christoph). Ilva Kurzschritt: Hintergrund (Job in den
+  Bergen oder Meuchler-Training?) offen, nichts eingetragen.
+- **17.11.2026 (Version 118):** Wenzel Brack war dreissig (statt vierzig)
+  Jahre Torwächter auf Rabenwacht (Christoph).
+- **17.11.2026 (Version 119):** Abschnitt «Rast und Siegestrunk im Hordenlager»
+  (Hauke Dorn, Brida Steinhand, Ole Vinter) von der Soldaten-Seite entfernt,
+  Text in `_to_delete/Soldaten-Hordenlager-2026-11-17/`. Christoph: «braucht es nicht».
+- **17.11.2026 (Version 120): Der König von Nordgar heisst König Haldor**
+  (Christoph im Projektchat). Eingetragen in Story Teil 2 (Gunnars Schreiben,
+  Stempel, Vlads Haus in Brandir). Sonst nirgends genannt.
+- **19.11.2026 (Version 121): «Ereignis in der Burg» neu nach Christoph:**
+  nur zwei Fälle. 10+: Tom und Milo haben den Angriff abgewehrt. Unter 10:
+  Platz voller toter Monster, ein ganz grosses Monster und 3 tote Kultisten;
+  innen Orvin ohne Bein («In der Küche»); erste Vorratskammer Milo + Koch
+  («Tom und Paus sind weiter hinten»); hinten Tom, Kleid dunkel violett-rot,
+  mitgenommen, mit 1–3 Angreifern. Alte 5-Stufen-Liste in `_to_delete/`.
+  Offen: Monsterarten, Ulfs Katze (Paus = Katze?).
+- **15.12.2026 (Version 129):** Ausgangslage in `Story/Story-Gesamt.md`: bei den
+  Trägern aus Skarn der Halbsatz «die Leitern und Verwundete schleppen, als wögen
+  sie nichts» gestrichen (Christoph). V130: ebenfalls der Satz «Die Helden und ihr
+  Gefährte Milo Klee sind die besten Klingen, die das Heer hat – und der beste
+  Kessel» (Kommentar auf der Buchseite). V131: «Die Verbündeten», Sildoras: «und
+  sie haben den Wein für die Siegesfeier mitgebracht» gestrichen; V132: bei Aurel
+  «zu schön für diesen Krieg» gestrichen; V133: «der jüngste Sohn eines Weingutes»
+  und «er will mit einer Geschichte nach Hause reiten» gestrichen (Christoph:
+  Krieg ist kein Spass). V134/V135 kamen von einem alten, mitgeweckten Thread
+  (Aurel umformuliert mit erfundenem Text; Dhurgan: «schwere Armbrüste, Pioniere,
+  Feldscher, Sappeure … Tilda Fenn gehört zu ihnen» gestrichen, das stimmt).
+  V136: Aurel wieder auf V133 (nur Streichungen). Für Buchseiten-Kommentare ist
+  nur noch der Thread «Story, Verbündete und NPC druckbar zusammenfassen»
+  zuständig. V137: Skarn-Absatz: «Ein Dutzend sind gekommen … spricht nur in
+  ganzen, langsamen Sätzen» (inkl. Skadi) gestrichen. V138: Thalvien: «Sie reden
+  leise … die Grünpfeile wissen es trotzdem» gestrichen. V139 (16.12.): Elion:
+  «und er ist der einzige Magier des Heeres, der im Sturm fliegen kann» gestrichen.
+  V140: Elions Absatz «Erscheinung & Wesen» komplett raus, Platzhalter «Wird neu
+  geschrieben» (Christoph: «wir überlegen uns was neues»; OFFEN bei Christoph).
+  V141: Milos Beschreibung neu nach Christophs Kommentar: Aussehen nach dem
+  Porträt; stammt aus Sildoras, Dorf **Sonnhalde** (Vorschlag, Abnahme offen);
+  Grossmutter Abenteurerin, Geschichten, immer Pech ausser beim Heilen, Ring
+  vor ihrem Tod = seither Glück (→ Lucky Points); kam auf Abenteuerreise nach
+  Nordgar, Koch im Lager, Heiler in der Schlacht. Alte Fassung in
+  `_to_delete/Milo-Beschreibung-2026-12-16/`. Hackbeil/Bratpfanne damit weg.
+  V142: Christoph (Projektchat): Sildoras ist KEIN Weinland mehr, nur noch ein
+  warmes, friedliches, schönes Land im Süden (Verbündete-Seite, Milos Herkunft,
+  bau.py-Infobox). Verbündete-Karten/ (Karte + 5 Bögen + Sammel-PDF) neu gebaut,
+  weil auch die Textstreichungen vom 15.12. drin sein müssen. Druck-PDFs in
+  `Druck-Downloads/` ebenfalls neu (Stand V142).
+  V143: Milos Ziel neu (Christoph): will nach Valdoren (Geschichten auf der
+  Reise gehört), dort evtl. Bäckerei, Tavernenarbeit oder als Kleriker jungen
+  Leuten das Heilen beibringen. Passt zur Fortsetzung in Valdoren/Brandir.
+  V144 (17.12.): Heddas Beschreibung neu (Christophs Buchkommentar: weniger
+  steif, Koch nicht mehr fix dabei, kurz Herkunft/Weg zum Heer/Marschallin, an
+  Dunmar-Entwurf anlehnen). Vorschlag: aufgewachsen in Dunmar, Torviertel am
+  Korntor, Vater Wachmann der Torkaserne, mit 16 Stadtwache, mit 20 Heer,
+  lange am Felsenpass/Rabenwacht (Narbe), Hauptfrau → Hauptmann der Passwache,
+  vom König Haldor zur Marschallin ernannt, Hof skeptisch. **V147 nach Christoph
+  (17.12.):** Veldaren war friedlicher Nachbar, Horde kam von weiter nördlich
+  und nahm Veldaren ein; vorher keine Kriege. Neu: am Pass Bestien aus dem
+  Sturmgebiet, Räuber, Schmuggler; Narbe von einem Winterwolf (eingeschneiter
+  Treck); Versorgungszüge im harten Winter nach Dhurgan (Zwergisch, Brannok);
+  Marschallin erst in diesem Krieg: alter Marschall fiel beim ersten Fall von
+  Rabenwacht, Hedda führte Rückzug nach Dunmar, Heerwiese vor dem Korntor,
+  dann Ernennung. Christoph: «sehr cool».
+  «drei Abenteurer und ein Koch» → «vier Abenteurer». Alte Fassung in
+  `_to_delete/Hedda-Beschreibung-2026-12-17/`.
+  V145: Lenja neuer Abschnitt «Woher sie kommt» (Christophs Fragen: woher,
+  schon immer Greifen, wie dazu gekommen). Vorschlag: Zwergin aus Dunmar,
+  Hammerviertel, Sattlerfamilie; brachte als Mädchen Geschirr in den
+  Greifenturm der Kronburg, half der Horstwartin, mit 16 erster Flug; vom
+  alten Rittmeister als erste Zwergin aufgenommen; Sturm aus dem Ei aufgezogen;
+  Staffel übernommen, als der alte Rittmeister zu alt wurde; seit Kriegsbeginn
+  mit allen vier Greifen beim Heer. Abnahme offen. Alte Fassung in
+  `_to_delete/Lenja-Beschreibung-2026-12-17/`. Christoph: «sehr cool». V146: alter
+  Rittmeister heisst **Halvar Windbrecht** (Vorschlag auf Christophs Wunsch).
+  V148: Elion (Christophs Buchkommentar «cooler Background anhand Dunmar»),
+  Vorschlag, Abnahme offen: Aussehen nach Porträt; Sohn eines Schreibers aus
+  dem Marktviertel von Dunmar, Lehrling der Hofmagierin Maelis Varn auf der
+  Kronburg, ging nach Rabenwacht und studierte jahrelang das Sturmgebiet
+  (Sturmflug, Drakonisch), dann drei Jahre Unterhändler der Krone am Hof des
+  Fürsten von Sildoras, bei Kriegsausbruch zurück zum Heer. Alte Fassung in
+  `_to_delete/Elion-Beschreibung-2026-12-17/`.
+  Die PDFs in `Druck-Downloads/` sind damit
+  nicht mehr ganz aktuell.
+  V149: Elion nach Buchkommentar überarbeitet: Umhang flattert nicht mehr, kein Blick zum Himmel, keine fliegenden Blätter; Background nicht mehr auf Sturm fokussiert; war NOCH NIE im Sturmgebiet (Drakonisch aus Büchern der Kronburg); Absatz Unterhändler in Sildoras unverändert (gefällt). Alte Fassung `_to_delete/Elion-Beschreibung-2026-12-17b/`.
+  V150: Orvin (Christophs Buchkommentar): neuer Abschnitt «Woher er kommt». Von Christoph: Schmied aus Dunmar; Tochter sollte das Familiengeschäft übernehmen, wollte lieber Bier brauen, in ein Land im Süden ausgewandert, braut dort erfolgreich, schreibt ab und zu Briefe. Vorschlag (Abnahme offen): Zwergenviertel, Schmiede seit Generationen in der Familie, bei Kriegsbeginn als Feldschmied zum Heer. Tochter ohne Namen, Land ohne Namen. Alte Fassung `_to_delete/Orvin-Beschreibung-2026-12-17/`. ACHTUNG: Dunmar-Namen werden im Dunmar-Thread umbenannt (Liste alt → neu folgt); Hedda (Torviertel, Korntor, Torkaserne), Lenja (Hammerviertel, Kronburg, Greifenturm), Elion (Marktviertel, Kronburg, Maelis Varn) danach nachziehen.
+  V151: Porträt von Druide Tom (Christophs Bild, `Bilder/Druide-Tom.png`, JPG-Kopie publiziert) oben auf Toms Seite eingefügt. Beschreibung bleibt Platzhalter.
+  V152: Orvin (Buchkommentar): Die Schmiede im Burghof ist die IMPROVISIERTE Schmiede in Rabenwacht (seine eigene steht in Dunmar); Überschrift, Einleitungssatz und Bildunterschrift angepasst.
+  V153: Elion (Buchkommentar «das kann weg»): «ohne je einen Drachen gesehen zu haben. Im Sturmgebiet war er noch nie. Er kennt es nur aus Berichten.» gestrichen (Fakt bleibt: er war nie im Sturmgebiet, steht nur nicht mehr im Text).
+  V154: Elion (Buchkommentar «andere verbündete Länder einbinden, Reisender der viele Infos sammelt»): vor Sildoras jahrelang im Auftrag der Krone durch die Nachbarländer gereist: Dhurgan, ein Sommer mit den Goliath-Clans in Skarn (Riesisch), Thalvien (Elfisch); passt zu seinen Sprachen in den Stats. Vorschlag, Abnahme offen.
+  V155: Dunmar-Umbenennung in den Hintergründen nachgezogen (Liste `../_Entwuerfe/Dunmar/Namen-alt-neu.md`): Hedda (Tausendwagen, Eisenmaul, Eisenkaserne, Wendefeld), Lenja (Dhur Baran, Burg Halvareth), Elion (Viertel Goldwaage, Burg Halvareth), Orvin (Zwergenviertel Dhur Baran). Greifenturm und Maelis Varn bleiben. Halvareth könnte Christoph noch zurückdrehen; offen: Rittmeister «Halvar Windbrecht» klingt ähnlich wie «Halvareth». Fassungen davor in `_to_delete/NPC-vor-Dunmar-Umbenennung-2026-12-17/`.
+  V156 (20.12.): Neue Viertelnamen von Dunmar (von Christoph abgenommen) nachgezogen: Hedda Tausendwagen → Kar Thoren, Elion Goldwaage → Meravell. Dhur Baran, Halvareth, Eisenmaul, Eisenkaserne, Wendefeld bleiben. Sonst nichts geändert.
+  V157 (21.12.): «Tempel des weisen Panzerhandschuhs» heisst neu **«Tempel des Panzerhandschuhs»** (Christoph; die Gruppe lachte über den alten Namen). Geändert in Story Teil 2 und Karteikarte Thorns Orden.
+  V158 (21.12.): **Bruder Gunnar heisst neu Bruder Tahron** (Christoph). Ersetzt in Story Teil 2, Karteikarte Thorns Orden und Das Pergament. Ältere Einträge in dieser Datei nennen noch «Gunnar».
+  V159 (21.12.): Stadt **Tantras heisst neu Talantras** (Christoph hat den Namen aus Vorschlägen gewählt). Ältere Einträge nennen noch den alten Namen.
+- **9.12.2026 (Version 128, Thread «Story, Verbündete und NPC druckbar
+  zusammenfassen»):** Drei Druck-Sheets. (1) STORY → «Beide Storys (Druck)»
+  (`Story/Story-Druck.md`): Story Gesamt und Story Teil 2 parallel
+  hintereinander. (2) NPC → «Die Verbündeten» unverändert, nur druckbar.
+  (3) NPC → «Alle NPC (Druck)» (`NPC/Alle-NPC-Druck.md`): alle NPC-Seiten mit
+  Stats/Fähigkeiten, ohne die Verbündeten (eigenes Sheet) und ohne Toms
+  Tränke-Handout; jeder NPC beginnt beim Drucken auf einer neuen Seite.
+  Technik: `build.py` kennt neu `<!-- seite: PFAD -->` (bindet eine ganze
+  fertige Buchseite ein, Überschriften eine Stufe tiefer, Seitenumbruch
+  davor; Zusatz `ohne-umbruch` hängt sie direkt an) – nichts ist kopiert,
+  Änderungen nur in den Originalseiten. `template.html` hat Druck-CSS
+  (`@media print`: ohne Kapitelliste, A4, Umbrüche an `.druck-umbruch`);
+  jede Seite lässt sich so mit Strg+P drucken, die Druckseiten haben oben
+  einen Link «Diese Seite drucken». Momentaufnahmen als PDF in
+  `Druck-Downloads/` (Beide-Storys.pdf, Die-Verbuendeten.pdf, Alle-NPC.pdf;
+  werden NICHT automatisch nachgeführt, bei Bedarf aus dem Buch neu drucken).
+- **19.11.2026 (Version 122): «Karteikarte: Thorns Orden»** als vierte Seite
+  unter Zusätzliches (`Zusaetzliches/Karteikarte-Thorns-Orden.md`): Tabelle
+  Wer/Was aus dem Gunnar-Flashback (Thorn, Orden, Aldric, Bruderschaft des
+  Goldenen Löwen, Gareth, Tempel, Tantras, Tyrannos, Gunnar) plus Rangfolge.
+  Kurzfassung, Quelle bleibt der Flashback.
+- **17.11.2026 (Version 115): Soldaten und Trupp Eisenwacht** – Einleitungs-
+  absatz («Nebenfiguren des Heeres … Wache/Veteran/Spion») gestrichen, dafür
+  oben die zwölf Namen untereinander mit Rolle in Klammern.
 - **1.11.2026 (Version 64, Thread «Buchnavigation vereinfachen»):** Unten
   in der Navigation nur noch zwei Seiten: **Monsterkarten**
   (`Monsterboegen/Monsterkarten.md`: alle 17 A4-Bögen und 5 Viertel-A4-Blätter

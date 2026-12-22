@@ -58,3 +58,35 @@ Portrait of a gaunt human mage in his mid-forties, grey at the temples, wearing 
 ## Hauptmann Corvin Rask
 
 Portrait of a hard-faced human captain in his mid-forties, grey at the temples, a scar running straight across his throat, dark practical leather armour of an assassin, a grim, quiet and watchful expression, standing in the shadows of a war camp at night with torchlight on one side of his face, dark muted colours.
+
+---
+
+# Teil 3 (4.11.2026): Feuerriese (Kapitel 4, Duell rechts)
+
+Grundlage ist das bestehende Bild `Monsterboegen/Bilder/feuerriese.png`
+(Prompt in `Monsterboegen/Werkzeug/gen_bilder.py`). Riese gleich, aber
+ohne den Felsbrocken an der Kette und mit neutralem Hintergrund.
+Gleicher Stil-Anhang, 3:4.
+
+## Feuerriese – Variante A (Kette mit Eisenkugel)
+
+Full-body portrait of a towering fire giant warlord, 18 feet tall, coal-black skin with glowing orange cracks, flaming orange hair burning like a torch, glowing orange eyes, snarling, wearing crude plate armour riveted together from plundered human breastplates, torn leather skirt, iron greaves, swinging a long heavy iron chain with a massive spiked iron ball at its end, glowing red-hot and dripping molten sparks, no rock or stone on the weapon, standing alone, plain neutral dark grey smoky background, no battlefield, no other figures, no banners.
+
+## Feuerriese – Variante B (Flammenschwert wie im Monsterhandbuch)
+
+Full-body portrait of a towering fire giant warlord, 18 feet tall, coal-black skin with glowing orange cracks, flaming orange hair burning like a torch, glowing orange eyes, snarling, wearing crude plate armour riveted together from plundered human breastplates, torn leather skirt, iron greaves, holding a huge two-handed greatsword with a red-hot glowing blade that sheds sparks, standing alone, plain neutral dark grey smoky background, no battlefield, no other figures, no banners.
+
+---
+
+# Teil 3 (12.12.2026): Dunmar, Hauptstadt von Nordgar
+
+Quellen: `Story/Story-Gesamt.md` (Nordgar = weite Felder, Weiden, Flüsse,
+Burgen, Garnisonsstädte; Dunmar ganz im Süden; die Horde kam im Sommer bis
+vor die Tore), `Karten/04-Region-Nordgar.png` (Dunmar im Südwesten, grünes
+Land, Berge im Osten). Nicht festgelegt und darum im Prompt weggelassen:
+Meer, Hafen, Fluss direkt an der Stadt, Burg/Palast in der Stadt.
+Querformat 16:9, Stilreferenz = Bild der Burg Rabenwacht (Sturmhimmel) mitgeben.
+
+## Dunmar – Stadtansicht
+
+Use the attached image as the style reference: same painterly oil-painting look, same mood, same colours and same kind of sky. Wide landscape view of a large walled medieval fantasy city seen from a distance, the capital of a northern kingdom, in the far south of a wide green land of fields and meadows, with a range of grey mountains far in the background. A high stone curtain wall with many towers and a large gatehouse surrounds the city; inside, a dense mass of slate roofs, chimneys, church spires and taller stone towers rising in the middle. Open fields and pastures around the city, a few farmsteads and a road leading to the main gate. Dramatic stormy sky painted in thick visible brushstrokes, dark grey clouds filling most of the canvas, a narrow strip of orange sunset light on the horizon on one side. Hundreds of small warm lights in the windows and along the walls, torches on the battlements, the city glowing against the dark land. Muted, desaturated palette of greys, blue-greys and dull greens with warm orange highlights, cold northern evening light, atmospheric haze in the distance. Painterly dark fantasy illustration, oil-painting texture, in the style of a tabletop roleplaying campaign book. No text, no letters, no watermark, no frame, no border.

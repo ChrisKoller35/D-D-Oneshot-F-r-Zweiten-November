@@ -1,11 +1,14 @@
 # Soldaten und Trupp Eisenwacht
 
-Die Nebenfiguren des Heeres: der Soldat, der die Helden holt, der
-Hauptmann der Eisenwacht mit seinen Meuchlern, und sechs Soldaten für
-die zwei Ess- und Trinkszenen. **Keiner von ihnen hat einen festen
-Auftritt** – sie sind da, wenn ein Spieler sie anspricht, und sonst
-nur Kulisse. Werte braucht niemand von ihnen; wer doch welche will,
-nimmt Wache (Soldaten), Veteran (Hauptmann) oder Spion (Meuchler).
+- Soldat Bastian Kolk (Bote)
+- Hauptmann Corvin Rask (Eisenwacht)
+- Torven (Meuchler)
+- Ilva Kurzschritt (Meuchlerin)
+- Kessa Vorrin (Meuchlerin)
+- Ruben Tal (Meuchler)
+- Koch Melle (Siegesfeier)
+- Wenzel Brack (Siegesfeier)
+- Tilda Fenn (Siegesfeier)
 
 ## Der Bote: Soldat Bastian Kolk
 
@@ -32,13 +35,14 @@ singt. Hedda vertraut ihm blind.
 
 ### Die Eisenwacht (acht Meuchler, vier davon mit Namen)
 
-- **Jorik** – Heddas Sohn (→ `NPC/Marschallin-Hedda/`). Zwanzig, trägt
+- **Torven** – Heddas Sohn (→ `NPC/Marschallin-Hedda/`). Zwanzig, trägt
   ihr altes Kurzschwert.
 - **Ilva Kurzschritt** – Halbling, die Kletterin des Trupps.
 - **Kessa Vorrin** – Mensch, kämpft mit Drahtschlinge und Dolch. Hat
   in Dunmar als Garrotte-Mörderin für die Krone gearbeitet; niemand hat
   sie je kommen hören.
-- **Ruben Tal** – Mensch, Messerwerfer, der einzige, der redet.
+- **Ruben Tal** – Mensch, Messerwerfer, der einzige, der redet. War eine
+  Weile beim Zirkus und auch bei der Gilde.
 
 ## Die Siegesfeier auf Rabenwacht (Kapitel 1)
 
@@ -46,7 +50,7 @@ Drei Soldaten am Feuer, für Spieler, die mit jemandem reden wollen:
 
 - **Koch Melle** – Mensch, dick, Schürze voller Brandlöcher, führt die
   Küche aus einem Karren.
-- **Wenzel Brack** – Mensch, alt, ein Ohr fehlt. War vierzig Jahre
+- **Wenzel Brack** – Mensch, alt, ein Ohr fehlt. War dreissig Jahre
   Torwächter auf Rabenwacht, bis die Horde die Burg im Frühjahr nahm;
   das Ohr hat ihm dabei ein Hobgoblin genommen. Heute ist er zum ersten
   Mal seit dem Frühjahr wieder zu Hause und kennt hier jeden Stein. Er
@@ -56,15 +60,3 @@ Drei Soldaten am Feuer, für Spieler, die mit jemandem reden wollen:
   `NPC/Die-Verbuendeten/`), Armbrustschützin, sammelt Goblinzähne an
   einer Schnur. Nüchtern, trocken, lacht nie, trinkt jeden unter den
   Tisch. Das Wetttrinken (wird am Schluss noch ausgearbeitet).
-
-## Rast und Siegestrunk im Hordenlager (Kapitel 5)
-
-Drei andere Gesichter, müder, leiser:
-
-- **Hauke Dorn** – Mensch, Pionier, hat heute die Karren aus der
-  Verengung gezogen. Hände offen, schläft im Sitzen ein.
-- **Brida Steinhand** – Zwergin, Feldscherin der Hammergarde aus Dhurgan
-  (→ `NPC/Die-Verbuendeten/`), Schürze bis oben voll Blut, das nicht
-  ihres ist.
-- **Ole Vinter** – Mensch, Trommler, sechzehn, viel zu jung, hat heute
-  zum ersten Mal einen Toten angefasst.

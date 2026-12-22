@@ -4,7 +4,6 @@ Schauplatz von Kapitel 1c (optional): der Dungeon unter der
 Silberkanzel, in dem Nymeria ihr Schwert **Silberzahn** versteckt hat.
 Drei Teile: **Ebene 1**, **Ebene 2** und der **Bossraum**.
 
-→ Kampfkarten (Draufsicht mit Raster): `Karten/06-Echohallen-Ebene-1.png` bis `Karten/11-Echohallen-Spiegelkammer.png`, Legende in `Karten/Karten.md`.
 
 <img class="map" src="Karten/15-Drachenhort-Ebene-1.jpg" alt="Ebene 1">
 

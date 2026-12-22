@@ -44,7 +44,7 @@ LEUTE = [
  dict(key='03-Aurel-Vanthis', name='Ritter Aurel Vanthis', kurz='Aurel Vanthis', titel='Ritter', land='Sildoras', truppe='Hauptmann der Sonnenlanzen (Reiterei)',
       bild='Bilder/Aurel-Vanthis.png', acc='#8b2a1f', line='#c99a8a', kampf='Sonnenlanze, zu Pferd',
       text=absaetze(abschnitt(verb_b, 'Sildoras')), st=stats(abschnitt(verb_s, 'Ritter Aurel Vanthis')),
-      pos=dict(left='35%', top='86.2%', width='31%'), richtung='Weinland im Süden, jenseits der Südberge'),
+      pos=dict(left='35%', top='86.2%', width='31%'), richtung='Friedliches Land im Süden, jenseits der Südberge'),
  dict(key='04-Brannok-Grauhammer', name='Brannok Grauhammer', kurz='Brannok Grauhammer', titel='Hauptmann', land='Dhurgan', truppe='Hauptmann der Hammergarde (Zwerge)',
       bild='Bilder/Brannok-Grauhammer.png', acc='#5a3b22', line='#c2a27f', kampf='Grauhammer (Schlachthammer)',
       text=absaetze(abschnitt(verb_b, 'Dhurgan')), st=stats(abschnitt(verb_s, 'Brannok Grauhammer')),

@@ -33,6 +33,12 @@ nav button.grp::before{content:"▸";display:inline-block;width:1.1em;transition
 nav li.open>button.grp::before{transform:rotate(90deg)}
 nav li>ul{display:none;padding-left:14px}
 nav li.open>ul{display:block}
+/* NPC mit Unterpunkten: Name ist Link, kleiner Pfeil davor klappt Stats/Fähigkeiten auf; offen nur beim aktiven NPC */
+nav li.hat-unter{position:relative}
+nav li.hat-unter>a{padding-left:1.3em}
+nav button.pfeil{position:absolute;left:0;top:5px;width:1.3em;height:1.3em;background:none;border:0;cursor:pointer;color:var(--muted);font:inherit;font-size:.8rem;padding:0;line-height:1.3em}
+nav button.pfeil::before{content:"▸";display:inline-block;transition:transform .15s}
+nav li.hat-unter.open>button.pfeil::before{transform:rotate(90deg)}
 nav ul ul button.grp{text-transform:none;letter-spacing:0;font-family:var(--body);font-size:.93rem;color:var(--ink);margin-top:2px}
 main{flex:1;min-width:0;overflow-y:auto;background:var(--paper);
   padding-block:28px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
@@ -82,6 +88,29 @@ img.portrait{display:block;max-width:340px;width:100%;height:auto;border:1px sol
 .bogen-grid figure,.karten-grid figure{margin:0;} .bogen-grid img,.karten-grid img{display:block;width:100%;height:auto;border:1px solid #d8d0c0;border-radius:6px;background:#fff;}
 .bogen-grid figcaption,.karten-grid figcaption{font-size:.85em;text-align:center;margin-top:4px;opacity:.8;}
 @media (max-width:760px){ .bogen-grid{grid-template-columns:1fr;} .karten-grid{grid-template-columns:repeat(2,1fr);} }
+/* Druck (seit 9.12.2026): nur der Lesetext, ohne Kapitelliste; Sammelseiten brechen pro eingebundener Seite um. */
+.quelle{font-size:.85rem;color:var(--muted)}
+.druck-hinweis{font-size:.9rem;color:var(--muted);border:1px dashed var(--line);border-radius:5px;padding:.5em .8em}
+@media print{
+  @page{size:A4;margin:16mm 15mm}
+  html,body{height:auto;background:#fff}
+  body{color:#000;font-size:11pt;line-height:1.4}
+  .app{display:block;height:auto}
+  nav,.topbar,.crumb,.pager,.druck-hinweis,.quelle{display:none!important}
+  main{overflow:visible;padding:0;background:#fff}
+  article{max-width:none;margin:0}
+  article h1{font-size:20pt;color:#000;border-bottom-color:#000}
+  article h2{font-size:14pt;color:#000;break-after:avoid}
+  article h3{break-after:avoid}
+  article a{color:#000;text-decoration:none}
+  article blockquote{background:#f1f1f1;border-left-color:#888}
+  article th{background:#eee}
+  .tbl{overflow:visible}
+  table,figure,img,blockquote{break-inside:avoid}
+  img.map{max-width:100%;max-height:150mm;border-color:#999}
+  img.portrait{max-width:55mm;border-color:#999}
+  .druck-umbruch{break-before:page}
+}
 </style>
 <div class="topbar"><button id="navtoggle" type="button">Kapitel</button><span>Die letzte Großtat</span></div>
 <div class="app">
@@ -97,8 +126,9 @@ function buildTree(items, ul, depth){
     const li = document.createElement('li');
     if(it.type==='page'){
       const a = document.createElement('a'); a.href='#'+it.id; a.textContent=it.title; a.dataset.id=it.id; li.appendChild(a); order.push(it.id);
+      if(it.children){ li.className='hat-unter'; const t=document.createElement('button'); t.type='button'; t.className='pfeil'; t.setAttribute('aria-label','Unterpunkte'); t.onclick=(e)=>{e.preventDefault(); li.classList.toggle('open');}; li.insertBefore(t, a); const sub = document.createElement('ul'); buildTree(it.children, sub, depth+1); li.appendChild(sub); }
     } else {
-      li.className = depth===0 ? 'open' : '';
+      li.className = (depth===0 && !it.zu) ? 'open' : '';
       const b = document.createElement('button'); b.type='button'; b.className='grp'; b.textContent=it.title;
       b.onclick=()=>li.classList.toggle('open'); li.appendChild(b);
       const sub = document.createElement('ul'); buildTree(it.children, sub, depth+1); li.appendChild(sub);
@@ -124,6 +154,7 @@ function show(id, jump){
   pager += i<order.length-1 ? `<a href="#${order[i+1]}">${DATA.pages[order[i+1]].title} →</a>` : '';
   pager += '</div>';
   art.innerHTML = `<div class="crumb">${p.path}</div>` + html + pager;
+  document.querySelectorAll('nav li.hat-unter').forEach(li=>li.classList.remove('open'));
   document.querySelectorAll('nav a').forEach(a=>{ a.classList.toggle('on', a.dataset.id===id);
     if(a.dataset.id===id){ let el=a.parentElement; while(el && el.id!=='tree'){ if(el.tagName==='LI') el.classList.add('open'); el=el.parentElement; } } });
   const main=document.getElementById('main'); main.scrollTop=0; window.scrollTo(0,0);

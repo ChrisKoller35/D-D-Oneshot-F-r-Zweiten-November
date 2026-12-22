@@ -17,7 +17,7 @@ def nice(name):
       'Sturmhueterin':'Sturmhüterin','Kettenfuerstin':'Kettenfürstin','Traenke':'Tränke','Uebersicht':'Übersicht',
       'Geschuetze':'Geschütze','Hauptquest-Die-letzte-Grosstat':'Hauptquest: Die letzte Großtat',
       'Oneshot-Die-letzte-Grosstat':'Die letzte Großtat','Chimaere':'Chimäre',
-      'Gehoernte':'Gehörnte','Kettenwaechter':'Kettenwächter','Winterwoelfe':'Winterwölfe','Verbuendete-Karten':'Verbündete – Druckbögen','Verbuendete':'Verbündete'
+      'Gehoernte':'Gehörnte','Kettenwaechter':'Kettenwächter','Winterwoelfe':'Winterwölfe','Verbuendete-Karten':'Verbündete – Druckbögen','Verbuendete':'Verbündete','Zusaetzliches':'Zusätzliches'
     }
     for k,v in fixes.items(): name = name.replace(k, v)
     return name.replace('-', ' ')
@@ -26,7 +26,7 @@ def pid(rel):
     return re.sub(r'[^a-z0-9]+','-', rel.lower().replace('.md','')).strip('-')
 
 # Order
-order_top = ['README.md','Story','NPC','Feinde','Orte','Karten','Regeln','Quests','Belohnungen','Monsterboegen','Trankkarten','Verbuendete-Karten']
+order_top = ['README.md','Story','NPC','Zusaetzliches','Feinde','Orte','Karten','Regeln','Quests','Belohnungen','Monsterboegen','Trankkarten','Verbuendete-Karten']
 pages = {}   # id -> {title, path, html}
 tree = []    # nested nav
 
@@ -51,6 +51,16 @@ def walk(dirrel):
         ch = walk(dirrel+d+'/')
         if not ch: continue   # Ordner ohne .md (nur Bilder) nicht in die Navigation
         items.append({'type':'group','title':nice(d),'path':dirrel+d+'/','children':ch})
+    # Kampfuebersicht zuerst, dann die Schlachtmechanik
+    if dirrel == 'Feinde/':
+        items.sort(key=lambda it: 0 if it.get('path')=='Feinde/Uebersicht.md' else 1)
+    # Zusaetzliches (eigenes Kapitel zwischen NPC und Feinde, seit 17.11.2026): Reihenfolge wie von Christoph genannt
+    if dirrel == 'Zusaetzliches/':
+        reihe = ['Kampfliste-W20.md', 'Das-Pergament.md', 'Ereignis-in-der-Burg.md', 'Karteikarte-Thorns-Orden.md']
+        items.sort(key=lambda it: reihe.index(os.path.basename(it['path'])) if os.path.basename(it['path']) in reihe else 99)
+    # Druck-Sammelseiten (seit 9.12.2026) stehen in ihrer Gruppe zuletzt
+    if dirrel in ('Story/', 'NPC/'):
+        items.sort(key=lambda it: 1 if it.get('path','').endswith('-Druck.md') else 0)
     # Karten.md zuerst, dann die uebrigen Kartenseiten
     if dirrel == 'Karten/':
         items.sort(key=lambda it: 0 if it.get('path')=='Karten/Karten.md' else 1)
@@ -74,8 +84,69 @@ top = [it['children'][0] if it['type']=='group' and it['path'] in EINZELSEITE el
 # Story: order Story-Gesamt, Erzaehler, Spieler
 for it in top:
     if it['type']=='group' and it['path']=='Story/':
-        it['children'].sort(key=lambda c: 0 if c['type']=='page' else (1 if 'Erzaehler' in c['path'] else 2))
+        it['children'].sort(key=lambda c: (3 if c['path'].endswith('-Druck.md') else 0) if c['type']=='page' else (1 if 'Erzaehler' in c['path'] else 2))
 collect(top)
+
+# NPC-Ordner (seit 8.11.2026): Ein Klick auf den NPC öffnet direkt die Beschreibung;
+# Stats, Fähigkeiten, Handouts stehen als Unterpunkte darunter (keine Zwischenordner mehr).
+def npc_flach(items):
+    out = []
+    for it in items:
+        if it['type']=='group':
+            kinder = it['children']
+            besch = [c for c in kinder if c['type']=='page' and c['path'].endswith('/Beschreibung.md')]
+            if besch:
+                haupt = dict(besch[0]); haupt['title'] = it['title']
+                pages[haupt['id']]['title'] = it['title']
+                unter = []
+                for c in kinder:
+                    if c is besch[0]: continue
+                    if c['type']=='group':
+                        for g in c['children']:
+                            if g['type']=='page':
+                                g = dict(g); g['title'] = c['title']; unter.append(g)
+                    else:
+                        unter.append(c)
+                if unter: haupt['children'] = unter
+                out.append(haupt)
+                continue
+            it = dict(it); it['children'] = npc_flach(kinder)
+        out.append(it)
+    return out
+top = npc_flach(top)
+
+# «Zurzeit nicht benötigt» (seit 8.11.2026, Christophs Wunsch): Orte, die in der nächsten Session
+# nicht gebraucht werden, wandern ganz nach unten in ein eingeklapptes Kapitel.
+NICHT_BENOETIGT = ['Orte/Burg-Veldgard.md', 'Orte/Der-Fluchtgang.md', 'Orte/Drachenhort.md', 'Orte/Hordenlager.md', 'Orte/Sturmgebiet.md']
+geparkt = []
+NICHT_BENOETIGT.append('Karten/Drachenhort.md')
+for it in top:
+    if it['type']=='group' and it['path'] in ('Orte/', 'Karten/'):
+        for c in it['children']:
+            if c.get('path') in NICHT_BENOETIGT:
+                c = dict(c)
+                if it['path']=='Karten/': c['title'] = 'Karten Drachenhort'
+                geparkt.append(c)
+        it['children'] = [c for c in it['children'] if c.get('path') not in NICHT_BENOETIGT]
+# Quests und Belohnungen braucht es nicht als eigene Kapitel (Christoph 8.11.2026): ihre Seiten ebenfalls dorthin.
+for it in list(top):
+    if it['type']=='group' and it['path'] in ('Quests/', 'Belohnungen/'):
+        for c in it['children']:
+            if c['type']=='page':
+                c = dict(c); c['title'] = it['title'] if c['title'] in ('Übersicht',) else c['title']; geparkt.append(c); NICHT_BENOETIGT.append(c['path'])
+        top.remove(it)
+if geparkt:
+    geparkt.sort(key=lambda c: NICHT_BENOETIGT.index(c['path']))
+    top.append({'type':'group','title':'Zurzeit nicht benötigt','path':'_nicht_benoetigt/','zu':True,'children':geparkt})
+# Druck-Sammelseiten (seit 9.12.2026, Christophs Wunsch: Story, Verbündete und NPC als je ein Sheet ausdrucken):
+# Die Seiten *-Druck.md binden ganze Buchseiten mit <!-- seite: PFAD --> ein (nichts ist kopiert).
+DRUCK_TITEL = {'Story/Story-Druck.md': 'Beide Storys (Druck)', 'NPC/Alle-NPC-Druck.md': 'Alle NPC (Druck)'}
+def titel_setzen(items):
+    for it in items:
+        if it['type']=='page' and it['path'] in DRUCK_TITEL:
+            it['title'] = DRUCK_TITEL[it['path']]; pages[it['id']]['title'] = it['title']
+        elif it['type']=='group': titel_setzen(it['children'])
+titel_setzen(top)
 # README title
 pages['readme']['title'] = 'Überblick'
 for it in top:
@@ -163,6 +234,31 @@ for i,p in pages.items():
     if p['path'].startswith('Karten/'):
         md = re.sub(r'(## [^\n]*\(`([^`]+\.(?:svg|png|jpg))`\))', lambda m: m.group(1)+'\n\n<img class="map" src="Karten/'+m.group(2).replace('.png','.jpg')+'" alt="'+m.group(2)+'">', md)
     p['md'] = md
+
+# ---------------------------------------------------------------------------
+# Ganze Seite einbinden (seit 9.12.2026, fuer die Druck-Sammelseiten):
+#     <!-- seite: Story/Story-Gesamt.md -->
+# setzt die fertige Buchseite ein (Links schon aufgeloest, Quellen schon eingebunden),
+# Ueberschriften eine Stufe tiefer, davor ein Seitenumbruch fuer den Druck.
+#     <!-- seite: NPC/X/Stats/Stats.md ohne-umbruch -->
+# haengt die Seite ohne Seitenumbruch an (z.B. Stats direkt unter die Beschreibung).
+# ---------------------------------------------------------------------------
+SEITE_RE = re.compile(r'^[ \t]*<!--\s*seite:\s*([A-Za-z0-9_\-/\.]+)(\s+ohne-umbruch)?\s*-->[ \t]*$', re.M)
+def seite_einbinden(m, host):
+    pfad = m.group(1)
+    erste = host.get('_erste_seite', True); host['_erste_seite'] = False   # vor der ersten eingebundenen Seite kein Umbruch
+    if pfad not in path2id:
+        print('WARNUNG: Seite nicht gefunden:', pfad, 'in', host['path'])
+        return '> **Fehlt:** Seite `%s` nicht gefunden.' % pfad
+    src = pages[path2id[pfad]]
+    md = src['md']
+    md = re.sub(r'^(#{1,5}) ', lambda h: '#'+h.group(1)+' ', md, flags=re.M)
+    umbruch = '' if (erste or m.group(2)) else '<div class="druck-umbruch"></div>\n\n'
+    return umbruch + md.strip('\n') + '\n\n<p class="quelle"><em>Quelle: <a href="#%s">%s</a> – Änderungen nur dort.</em></p>\n' % (path2id[pfad], src['title'])
+for i,p in pages.items():
+    if SEITE_RE.search(p['md']):
+        p['md'] = SEITE_RE.sub(lambda m: seite_einbinden(m, p), p['md'])
+        p.pop('_erste_seite', None)
 
 data = {'tree':top, 'pages':pages}
 tpl = open(os.path.join(HERE, 'template.html'), encoding='utf-8').read()

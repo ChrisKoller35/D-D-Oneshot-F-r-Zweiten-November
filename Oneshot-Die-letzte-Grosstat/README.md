@@ -52,7 +52,7 @@ ein, wo der Anführer der Horde, ein Gehörnter Teufel, in der großen Halle auf
   Die alten Einzelseiten (Horde, Kazzamir, große Ziele, Drachen, Nadel,
   Drachenhort-Bestien) liegen in `_to_delete/Feinde-alt-2026-11-01/`
 - **Orte/** – Burg Rabenwacht, Felsenpass, Sturmgebiet, Hordenlager, Burg Veldgard, Der Fluchtgang (1b), Der Drachenhort (1c)
-- **Karten/** – Skizzen (Burg Rabenwacht, Schlachtfeld, Region) als SVG und Karten.html
+- **Karten/** – Länderkarte von Nordgar und Christophs Bilder (Burgen, Drachenhort, Battlemaps)
 - **Regeln/** – Geschütze und Drachenjagd (eine Seite)
 - **Quests/** – Hauptquest
 - **Belohnungen/** – Tränke, Schliffe, Belohnungen nach dem Sieg

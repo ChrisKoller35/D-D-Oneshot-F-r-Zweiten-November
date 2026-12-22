@@ -1,15 +1,6 @@
 # Die Verbündeten
 
-Vier Länder haben Nordgar Soldaten geschickt (→ Ausgangslage in
-`Story/Story-Gesamt.md`). Zusammen sind sie ein Viertel des Heeres,
-und alle gehorchen Marschallin Hedda. Ihre vier Hauptleute sind
-Nebenfiguren wie Corvin Rask: **kein fester Auftritt**, sie sind da,
-wenn ein Spieler sie anspricht – im Kriegsrat (Kapitel 1, Szene 1
-erwähnt Hedda sie), an der Siegesfeier (Kapitel 1, Szene 2), beim
-Totenfeuer (Kapitel 7). Werte haben sie trotzdem (→
-`Stats/Stats.md`): für den Fall, dass sie in der Schlacht (Kapitel 4)
-vorne stehen und die Höllenfeuer-Maschine aufhalten, bis die Helden
-kommen.
+<img class="map" src="Verbuendete-Karten/01-Nordgar-Karte-Verbuendete.jpg" alt="Nordgar mit den Verbündeten">
 
 ## Auf einen Blick
 
@@ -18,26 +9,23 @@ kommen.
 - **Skarn** – Norden (Hochland in den Gipfeln) – Goliath-Clans (Träger) – Thuluk Wolkentreter – 12
 - **Thalvien** – Südosten – Grünpfeile (Langbogenschützen, Waldläufer) – Hauptfrau Sarenne Ilwyn – 200
 
-## Sildoras – das Weinland im Süden
+## Sildoras – das Land im Süden
 
-Ein warmes Fürstentum jenseits der Südberge: Weinberge an den Hängen,
-breite Flussauen, weiße Städte am Wasser. Sildoras hat seit hundert
+Ein warmes, friedliches und schönes Land jenseits der Südberge, mit
+breiten Flüssen und weißen Städten am Wasser. Sildoras hat seit hundert
 Jahren keinen Krieg geführt, aber es steht in Nordgars Schuld: In
 schlechten Jahren hat Nordgars Getreide die Städte von Sildoras satt
 gemacht, und das hat man dort nicht vergessen. Der Fürst schickte, was
 Sildoras am besten kann: Reiterei. Die **Sonnenlanzen** sind dreihundert
-Lanzenreiter in roten Mänteln auf hohen Pferden, und sie haben den Wein
-für die Siegesfeier mitgebracht.
+Lanzenreiter in roten Mänteln auf hohen Pferden.
 
 <img class="portrait" src="Bilder/Aurel-Vanthis.jpg" alt="Ritter Aurel Vanthis">
 
 *Ritter Aurel Vanthis*
 
 **Ritter Aurel Vanthis**, Hauptmann der Sonnenlanzen. Mensch, Ende
-zwanzig, zu schön für diesen Krieg: polierter Harnisch, gepflegter
-Bart, der jüngste Sohn eines Weingutes. Es ist sein erster Krieg, und
-er will mit einer Geschichte nach Hause reiten. Er ist mutig, aber
-ungeduldig.
+zwanzig: polierter Harnisch, gepflegter Bart. Es ist sein erster Krieg.
+Er ist mutig, aber ungeduldig.
 
 ## Dhurgan – die Zwergenfeste im Westgebirge
 
@@ -47,10 +35,7 @@ Zwergische Baumeister haben vor Generationen die Ballisten im Felsenpass
 mitgebaut, und im Winter der langen Eiszeit, als die Stollen verschüttet
 waren, hat Nordgar die Zwerge durchgefüttert. Dhurgan kam als Erstes,
 ohne dass man fragen musste. Die **Hammergarde** sind hundertfünfzig
-Zwerge: schwere Armbrüste, Pioniere, Feldscher, Sappeure. Sie bauen in
-einer Nacht eine Brücke und reißen am Morgen eine Barrikade ein. Tilda
-Fenn und Brida Steinhand gehören zu ihnen (→
-`NPC/Soldaten-und-Trupp-Eisenwacht/`).
+Zwerge.
 
 <img class="portrait" src="Bilder/Brannok-Grauhammer.jpg" alt="Brannok Grauhammer">
 
@@ -68,11 +53,7 @@ Kein Land, sondern die Gipfel selbst: Hochtäler über der Baumgrenze, wo
 die Goliath-Clans im Sommer ihre Herden treiben. Skarn hat keinen König
 und keinen Vertrag. Die Clans kamen, weil die Horde im Frühjahr ihren
 Handelsplatz im Tal niedergebrannt hat und weil ein Goliath eine Tat
-nicht ungezählt lässt. Ein Dutzend sind gekommen, jeder trägt, was zwei
-Männer tragen: Leitern, Verwundete, Ballistenbolzen, einmal einen ganzen
-Karren. In der Schlacht stehen sie, wo etwas gehalten werden muss. Eine
-von ihnen ist **Skadi**: trägt die Leitern und die Verwundeten, spricht
-nur in ganzen, langsamen Sätzen.
+nicht ungezählt lässt.
 
 <img class="portrait" src="Bilder/Thuluk-Wolkentreter.jpg" alt="Thuluk Wolkentreter">
 
@@ -93,10 +74,7 @@ Horde schon zurückdrängte, schickte er die **Grünpfeile**: zweihundert
 Langbogenschützen und Waldläufer in grünen Kapuzen, die über Bergpfade
 kamen, die auf keiner Karte stehen. Sie sind ihre eigene Kompanie im
 Heer, mit eigenen Zelten etwas abseits, eigenen Feuern und eigenem
-Essen; Befehle nimmt nur Sarenne entgegen und gibt sie weiter. Sie reden
-leise und treffen auf dreihundert Schritt. Nordgar hat sie spät kommen
-sehen und sagt es ihnen nicht ins Gesicht; die Grünpfeile wissen es
-trotzdem.
+Essen; Befehle nimmt nur Sarenne entgegen und gibt sie weiter.
 
 <img class="portrait" src="Bilder/Sarenne-Ilwyn.jpg" alt="Hauptfrau Sarenne Ilwyn">
 
