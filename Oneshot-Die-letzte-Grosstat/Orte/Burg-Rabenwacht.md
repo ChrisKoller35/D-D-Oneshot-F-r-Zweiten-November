@@ -15,6 +15,10 @@ Grenzburg im offenen Land vor den Bergen, ein Stück vor dem Eingang des Felsenp
 
 *Ebene 2*
 
+<img class="map" src="Karten/23-Rabenwacht-Stadt-Skizze.jpg" alt="Rabenwacht, Stadt am Fluss von oben">
+
+*Die Stadt Rabenwacht am Fluss, Skizze von oben (zum Vergrößern anklicken)*
+
 ## Überblick
 
 Eine alte, quadratische Burg Nordgars auf einem Felssporn:
