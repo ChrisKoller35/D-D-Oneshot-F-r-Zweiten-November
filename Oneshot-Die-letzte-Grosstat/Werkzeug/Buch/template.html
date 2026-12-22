@@ -111,6 +111,12 @@ img.portrait{display:block;max-width:340px;width:100%;height:auto;border:1px sol
   img.portrait{max-width:55mm;border-color:#999}
   .druck-umbruch{break-before:page}
 }
+img.map{cursor:zoom-in}
+#gross{position:fixed;inset:0;background:rgba(20,18,14,.92);overflow:auto;z-index:1000;cursor:zoom-out;display:none}
+#gross.an{display:block}
+#gross img{display:block;max-width:none;margin:0 auto}
+#gross.passend img{max-width:100%;max-height:100vh;margin:auto;position:absolute;inset:0}
+@media print{#gross{display:none!important}}
 </style>
 <div class="topbar"><button id="navtoggle" type="button">Kapitel</button><span>Die letzte Großtat</span></div>
 <div class="app">
@@ -167,4 +173,16 @@ document.getElementById('navtoggle').onclick=()=>{ setNav(document.getElementByI
 document.getElementById('nav').hidden = narrow() && navPref()==='closed';
 window.addEventListener('resize', ()=>{ if(!narrow()) document.getElementById('nav').hidden=false; else if(navPref()==='closed') document.getElementById('nav').hidden=true; });
 route(false);
+
+// Bilder (Karten) per Klick gross anzeigen: 1. Klick eingepasst, 2. Klick volle Groesse, 3. Klick oder Esc schliesst
+(function(){
+  const g=document.createElement('div'); g.id='gross'; const b=document.createElement('img'); g.appendChild(b); document.body.appendChild(g);
+  function zu(){ g.className=''; b.removeAttribute('src'); }
+  document.addEventListener('click', e=>{
+    const t=e.target;
+    if(t.tagName==='IMG' && t.classList.contains('map') && !g.contains(t)){ b.src=t.currentSrc||t.src; g.className='an passend'; return; }
+    if(g.classList.contains('an')){ if(g.classList.contains('passend') && b.naturalWidth>window.innerWidth){ g.className='an'; g.scrollTo((b.naturalWidth-window.innerWidth)/2,0); } else zu(); }
+  });
+  document.addEventListener('keydown', e=>{ if(e.key==='Escape') zu(); });
+})();
 </script>

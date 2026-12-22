@@ -1,6 +1,6 @@
 # Projektstand «Die letzte Großtat» – Übergabe
 
-Stand: 21. Dezember 2026 (Buch Version 159; GitHub main = Version 81, Projektordner ist voraus). Diese Datei ist das Gedächtnis des
+Stand: 22. Dezember 2026 (Buch Version 160; GitHub main = Version 81, Projektordner ist voraus). Diese Datei ist das Gedächtnis des
 Projekts in aufgeräumter Form, damit in einem neuen Chat oder Thread sofort
 weitergearbeitet werden kann. Pro Kapitel steht in Abschnitt 4 eine
 **Stand**-Zeile (fertig / in Arbeit / offen) und darunter **Offen**, also die
@@ -735,6 +735,7 @@ API-Schlüssel sind im neuen Projekt noch nicht hinterlegt (Abschnitt 8).
   V157 (21.12.): «Tempel des weisen Panzerhandschuhs» heisst neu **«Tempel des Panzerhandschuhs»** (Christoph; die Gruppe lachte über den alten Namen). Geändert in Story Teil 2 und Karteikarte Thorns Orden.
   V158 (21.12.): **Bruder Gunnar heisst neu Bruder Tahron** (Christoph). Ersetzt in Story Teil 2, Karteikarte Thorns Orden und Das Pergament. Ältere Einträge in dieser Datei nennen noch «Gunnar».
   V159 (21.12.): Stadt **Tantras heisst neu Talantras** (Christoph hat den Namen aus Vorschlägen gewählt). Ältere Einträge nennen noch den alten Namen.
+  V160 (22.12.): Seite «Burg Rabenwacht»: Skizze der Stadt am Fluss von oben eingefügt (`Karten/23-Rabenwacht-Stadt-Skizze.png`, Kopie aus `../_Entwuerfe/Rabenwacht/Rabenwacht-Skizze-von-oben.png`, Stand 20.12.; bei neuer Skizze Kopie nachziehen). template.html: alle Kartenbilder (`img.map`) lassen sich per Klick gross anzeigen (1. Klick eingepasst, 2. Klick volle Grösse, 3. Klick/Esc schliesst).
 - **9.12.2026 (Version 128, Thread «Story, Verbündete und NPC druckbar
   zusammenfassen»):** Drei Druck-Sheets. (1) STORY → «Beide Storys (Druck)»
   (`Story/Story-Druck.md`): Story Gesamt und Story Teil 2 parallel
