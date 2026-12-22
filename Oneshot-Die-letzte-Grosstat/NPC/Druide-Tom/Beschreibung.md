@@ -1,5 +1,9 @@
 # Druide Tom
 
+<img class="portrait" src="Bilder/Druide-Tom.jpg" alt="Druide Tom">
+
+*Druide Tom*
+
 *(Beschreibung wird neu geschrieben.)*
 
 ## Toms Labor

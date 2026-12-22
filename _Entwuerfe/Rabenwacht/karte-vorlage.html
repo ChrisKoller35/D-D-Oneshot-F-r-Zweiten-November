@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rabenwacht Stadtkarte</title>
+<meta name="claude:search" content="Zoombare Stadtkarte einer Fantasy-Stadt von oben: ummauerte Flussstadt mit Hafen, Brücke und einer Burg auf einem Felsen, dazu eine Legende. Ein Knopf blendet Namen, Nummern und Legende aus und wieder ein; die Namen der Viertel und der Burg bleiben stehen. Mit Mausrad oder Fingern zoomt man hinein, Ziehen verschiebt die Karte. Gezeichnete Pergamentkarte mit dunkler Kopfleiste, Stadtplan für ein Pen-and-Paper-Rollenspiel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,700;1,400&family=Alegreya+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Layout: schmale Tintenleiste oben mit Titel und Knöpfen, darunter füllt die Pergamentkarte den Rest */
+  --ink:#16263b;      /* Leiste */
+  --ink-2:#1f3552;    /* ruhender Knopf */
+  --line:#34496a;
+  --paper:#ead9ae;    /* Kartengrund */
+  --text:#f1e8d2;     /* Text auf Tinte */
+  --muted:#a9b6c6;
+  --brass:#e2a93b;    /* Akzent, gedrückter Knopf */
+  --display:'Alegreya', Georgia, 'Times New Roman', serif;
+  --body:'Alegreya Sans', 'Segoe UI', system-ui, sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--ink);color:var(--text);font-family:var(--body);font-size:16px;line-height:1.4;display:flex;flex-direction:column}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;padding:10px 16px;border-bottom:3px solid #0d1826}
+.title{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;margin-right:auto}
+h1{font:700 30px/1 var(--display);margin:0;letter-spacing:.5px}
+.sub{font:italic 17px var(--display);color:var(--muted);margin:0}
+.tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+button{font:700 16px var(--body);color:var(--text);background:var(--ink-2);border:2px solid var(--line);border-radius:6px;min-height:42px;padding:6px 14px;cursor:pointer}
+button:hover{border-color:var(--brass)}
+button:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+button.sq{width:42px;padding:0;font-size:22px;line-height:1}
+/* Namen-Schalter: Kästchen zeigt den Zustand, der Text sagt, was der Klick macht */
+#namen{display:inline-flex;align-items:center;gap:10px}
+#namen .box{width:18px;height:18px;border-radius:4px;border:2px solid var(--text);display:grid;place-items:center;font-size:14px;line-height:1}
+#namen[aria-pressed="true"]{background:var(--brass);color:var(--ink);border-color:var(--brass)}
+#namen[aria-pressed="true"] .box{border-color:var(--ink)}
+#namen[aria-pressed="true"] .box::after{content:"✓"}
+.mapwrap{position:relative;flex:1;min-height:0;background:var(--paper);overflow:hidden}
+#map{display:block;width:100%;height:100%;touch-action:none;cursor:grab;user-select:none}
+#map.drag{cursor:grabbing}
+#map.ohne .namen,#map.ohne .legende{display:none}  /* .bleibt (Viertel, Vorstädte, Burg) bleibt immer stehen */
+#map.ohne .papier{width:2050px}  /* Papierkörnung nur über dem Kartenteil */
+.hint{position:absolute;left:16px;bottom:14px;margin:0;font:italic 16px var(--display);color:#2d2114;background:rgba(243,230,196,.88);padding:4px 12px;border-radius:4px;pointer-events:none}
+.hint[hidden]{display:none}
+@media (max-width:560px){
+  h1{font-size:24px}
+  .sub{display:none}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="title">
+    <h1>Rabenwacht</h1>
+    <p class="sub">Burg und Stadt vor dem Krieg, Skizze von oben</p>
+  </div>
+  <div class="tools">
+    <button type="button" id="namen" aria-pressed="true" title="Die Namen der Viertel und der Burg bleiben stehen"><span class="box" aria-hidden="true"></span><span id="namen-text">Namen ausblenden</span></button>
+    <button type="button" id="zout" class="sq" aria-label="Herauszoomen">−</button>
+    <button type="button" id="zin" class="sq" aria-label="Hineinzoomen">+</button>
+    <button type="button" id="ganz">Ganze Karte</button>
+  </div>
+</header>
+<div class="mapwrap" id="wrap">
+<!--MAP-->
+  <p class="hint" id="hint">Mausrad oder zwei Finger zoomen, Ziehen verschiebt die Karte</p>
+</div>
+<script>
+// Kartenmasse in Skizzen-Pixeln: mit Legende 2700 breit, der reine Kartenteil 2050.
+const FULL=[0,0,2700,2000], KARTE=[0,0,2050,2000], MINW=260;
+const map=document.getElementById('map'), hint=document.getElementById('hint');
+const btn=document.getElementById('namen'), btnText=document.getElementById('namen-text');
+let namen=true, vb=FULL.slice();
+const home=()=>namen?FULL:KARTE;
+const box=()=>map.getBoundingClientRect();
+// Ausschnitt auf das Seitenverhältnis des Fensters erweitern
+function fit(b){
+  const r=box(), ar=(r.width||1)/(r.height||1); let[x,y,w,h]=b;
+  if(w/h<ar){const nw=h*ar; x-=(nw-w)/2; w=nw}else{const nh=w/ar; y-=(nh-h)/2; h=nh}
+  return[x,y,w,h];
+}
+const isHome=()=>vb[2]>=fit(home())[2]*0.98;
+function setVB(v){
+  vb=v; map.setAttribute('viewBox',v.map(n=>n.toFixed(2)).join(' '));
+  hint.hidden=!isHome();
+}
+function clampVB(v){
+  const f=fit(home()); let[x,y,w,h]=v;
+  if(w>=f[2])return f;
+  if(w<MINW){const k=MINW/w; x+=(w-w*k)/2; y+=(h-h*k)/2; w*=k; h*=k}
+  x=Math.max(f[0],Math.min(f[0]+f[2]-w,x)); y=Math.max(f[1],Math.min(f[1]+f[3]-h,y));
+  return[x,y,w,h];
+}
+function zoomBy(f,cx,cy){
+  const r=box(); const px=cx==null?.5:(cx-r.left)/r.width, py=cy==null?.5:(cy-r.top)/r.height;
+  const mx=vb[0]+px*vb[2], my=vb[1]+py*vb[3], w=vb[2]*f, h=vb[3]*f;
+  setVB(clampVB([mx-px*w,my-py*h,w,h]));
+}
+// Namen an und aus (die Namen der Viertel, der Vorstädte und der Burg bleiben immer stehen). Wer die ganze Karte sieht, bekommt den passenden Ausschnitt; wer hineingezoomt hat, bleibt dort.
+function setNamen(on){
+  const warGanz=isHome();
+  namen=on;
+  map.classList.toggle('ohne',!on);
+  btn.setAttribute('aria-pressed',on?'true':'false');
+  btnText.textContent=on?'Namen ausblenden':'Namen einblenden';
+  setVB(warGanz?fit(home()):clampVB(vb));
+  try{localStorage.setItem('rabenwacht-namen',on?'an':'aus')}catch(e){}
+}
+btn.addEventListener('click',()=>setNamen(!namen));
+// Ziehen, Mausrad, zwei Finger
+const pts=new Map(); let moved=0, pinch=0;
+map.addEventListener('pointerdown',e=>{
+  pts.set(e.pointerId,[e.clientX,e.clientY]); moved=0;
+  if(pts.size===2){const a=[...pts.values()]; pinch=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1])}
+});
+map.addEventListener('pointermove',e=>{
+  if(!pts.has(e.pointerId))return;
+  const o=pts.get(e.pointerId), dx=e.clientX-o[0], dy=e.clientY-o[1];
+  pts.set(e.pointerId,[e.clientX,e.clientY]); moved+=Math.abs(dx)+Math.abs(dy);
+  if(moved>6&&!map.classList.contains('drag')){map.classList.add('drag'); try{map.setPointerCapture(e.pointerId)}catch(_){}}
+  if(pts.size===1){if(moved>6){const k=vb[2]/box().width; setVB(clampVB([vb[0]-dx*k,vb[1]-dy*k,vb[2],vb[3]]))}}
+  else if(pts.size===2){
+    const a=[...pts.values()], d=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]);
+    if(pinch>0&&d>0)zoomBy(pinch/d,(a[0][0]+a[1][0])/2,(a[0][1]+a[1][1])/2);
+    pinch=d;
+  }
+});
+const up=e=>{pts.delete(e.pointerId); if(pts.size<2)pinch=0; if(!pts.size)map.classList.remove('drag')};
+map.addEventListener('pointerup',up); map.addEventListener('pointercancel',up);
+map.addEventListener('wheel',e=>{e.preventDefault(); zoomBy(Math.exp(e.deltaY*(e.deltaMode?0.05:0.0016)),e.clientX,e.clientY)},{passive:false});
+map.addEventListener('dblclick',e=>zoomBy(.5,e.clientX,e.clientY));
+document.getElementById('zin').addEventListener('click',()=>zoomBy(.6));
+document.getElementById('zout').addEventListener('click',()=>zoomBy(1/.6));
+document.getElementById('ganz').addEventListener('click',()=>setVB(fit(home())));
+// Fenster oder Kopfleiste ändern die Grösse: Ausschnitt nachführen
+new ResizeObserver(()=>setVB(isHome()?fit(home()):clampVB(fit(vb)))).observe(document.getElementById('wrap'));
+map.setAttribute('preserveAspectRatio','xMidYMid meet');
+let start=true; try{start=localStorage.getItem('rabenwacht-namen')!=='aus'}catch(e){}
+setVB(fit(home()));
+if(!start)setNamen(false);
+</script>
+</body>
+</html>

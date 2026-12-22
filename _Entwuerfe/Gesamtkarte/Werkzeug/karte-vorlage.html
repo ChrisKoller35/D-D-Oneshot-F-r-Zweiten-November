@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nordgar Gesamtkarte</title>
+<meta name="claude:search" content="Zoombare Gesamtkarte einer Fantasy-Region von oben mit drei Städten, einem grossen Fluss, einem See, Bergen und einem Sturmgebiet. Mit Mausrad oder Fingern zoomt man bis in die Stadtpläne hinein, ein Klick auf eine Stadt springt dorthin und zeigt eine kurze Beschreibung. Gezeichnete Pergamentkarte mit dunkler Seitenleiste, Regionskarte für ein Pen-and-Paper-Rollenspiel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,700;1,400;1,700&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Layout: Karte links, füllt die Höhe; dunkle Tintenleiste rechts mit Legende des gewählten Viertels */
+  --ink:#16263b;        /* Leiste */
+  --ink-2:#1f3552;      /* Karten in der Leiste */
+  --paper:#ead9ae;      /* Kartenrand */
+  --text:#f1e8d2;       /* Text auf Tinte */
+  --muted:#a9b6c6;
+  --brass:#e2a93b;      /* Akzent */
+  --line:#34496a;
+  --display:'Alegreya', Georgia, 'Times New Roman', serif;
+  --body:'Alegreya Sans', 'Segoe UI', system-ui, sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--ink);color:var(--text);font-family:var(--body);font-size:16px;line-height:1.45}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 400px;height:100%}
+.mapwrap{position:relative;background:var(--paper);min-height:0;overflow:hidden}
+#map{display:block;width:100%;height:100%;touch-action:none;cursor:grab;user-select:none}
+#map.drag{cursor:grabbing}
+.back{position:absolute;left:16px;top:16px;font:700 16px var(--body);color:var(--ink);background:var(--brass);border:2px solid var(--ink);border-radius:6px;padding:8px 14px;cursor:pointer;box-shadow:0 2px 0 var(--ink)}
+.back[hidden]{display:none}
+.back:hover{filter:brightness(1.08)}
+.hint{position:absolute;left:16px;bottom:14px;margin:0;font:italic 17px var(--display);color:#2d2114;background:rgba(243,230,196,.88);padding:4px 12px;border-radius:4px;pointer-events:none}
+aside{overflow-y:auto;padding:22px 22px 28px;border-left:3px solid #0d1826;min-height:0}
+h1{font:700 40px/1 var(--display);margin:0 0 4px;letter-spacing:.5px;text-wrap:balance}
+h2{font:700 15px var(--body);text-transform:uppercase;letter-spacing:1.5px;color:var(--brass);margin:24px 0 10px}
+.sub{font:italic 18px var(--display);color:var(--muted);margin:0 0 16px}
+p{margin:0 0 12px;max-width:60ch}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 14px}
+.facts div{background:var(--ink-2);border-radius:6px;padding:8px 10px}
+.facts dt{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--muted)}
+.facts dd{margin:0;font:700 19px var(--display);font-variant-numeric:tabular-nums}
+.facts .wide{grid-column:1/-1}
+.facts .wide dd{font:400 16px var(--body)}
+ul.dl,ol.pl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.dl button{width:100%;text-align:left;font:inherit;color:inherit;background:var(--ink-2);border:1px solid var(--line);border-radius:6px;padding:9px 12px;cursor:pointer;display:grid;grid-template-columns:14px 1fr auto;gap:10px;align-items:center}
+.dl button:hover,.dl button:focus-visible{border-color:var(--brass);outline:none}
+.dl .sw{width:14px;height:14px;border-radius:3px;border:1px solid rgba(0,0,0,.5)}
+.dl b{font:700 18px var(--display)}
+.dl small{color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
+.dl .wo{grid-column:2/-1;color:var(--muted);font-size:14px;margin-top:-6px}
+.pl li{display:grid;grid-template-columns:30px 1fr;gap:10px;padding:8px 10px;border-radius:6px;border:1px solid transparent;cursor:pointer}
+.pl li:hover,.pl li.on{background:var(--ink-2);border-color:var(--brass)}
+.pl .n{width:28px;height:28px;border-radius:50%;background:#1f3a5f;border:2px solid #fff;color:#fff;font:700 14px var(--body);display:grid;place-items:center;font-variant-numeric:tabular-nums}
+.pl .n.s{background:var(--brass);color:var(--ink);border-color:var(--ink)}
+.pl b{font:700 18px var(--display);display:block}
+.pl span{font-size:15px;color:#d7dde6}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted);margin-top:14px}
+.key i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px;border:1.5px solid #fff}
+/* map */
+/* Texte der Stadtskizzen erst beim Hineinzoomen: Regel «svg:not(.near) .emb text» steht in der SVG selbst. Was die Skizzen selber ausblenden (z. B. .gen), bleibt ausgeblendet. */
+#map.near .far{display:none}
+#map .hit{fill:rgba(31,58,95,0);stroke:rgba(31,58,95,0);stroke-width:calc(var(--u)*2.5px);cursor:pointer;transition:fill .15s,stroke .15s}
+#map .hit:hover,#map .hit.sel{fill:rgba(226,169,59,.14);stroke:#16263b}
+#map.near .hit{display:none}
+.zoom{position:absolute;right:16px;top:16px;display:flex;flex-direction:column;gap:6px}
+.zoom button{width:44px;height:44px;font:700 24px/1 var(--body);color:var(--ink);background:var(--brass);border:2px solid var(--ink);border-radius:6px;cursor:pointer;box-shadow:0 2px 0 var(--ink)}
+.zoom button:hover{filter:brightness(1.08)}
+.links{display:flex;flex-direction:column;gap:8px;margin:14px 0 0}
+.links a{display:block;font:700 17px var(--display);color:var(--ink);background:var(--brass);border-radius:6px;padding:9px 12px;text-decoration:none}
+.links a:hover{filter:brightness(1.08)}
+.note{border-left:3px solid var(--brass);padding:2px 0 2px 12px;color:#d7dde6}
+table.wege{width:100%;border-collapse:collapse;font-size:15px}
+table.wege td{padding:6px 0;border-bottom:1px solid var(--line);vertical-align:top}
+table.wege td:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;padding-left:10px}
+.dl button{grid-template-columns:14px 1fr}
+@media (max-width:900px){
+  html,body{height:auto}
+  .app{grid-template-columns:1fr;height:auto}
+  .mapwrap{height:auto;aspect-ratio:1/1}
+  aside{border-left:0;border-top:3px solid #0d1826;overflow:visible}
+}
+@media (prefers-reduced-motion:reduce){#map .hit{transition:none}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="mapwrap" id="wrap">
+<!--MAP-->
+    <button class="back" id="back" type="button" hidden>← Ganze Karte</button>
+    <div class="zoom"><button type="button" id="zin" aria-label="Hineinzoomen">+</button><button type="button" id="zout" aria-label="Herauszoomen">−</button></div>
+    <p class="hint" id="hint">Stadt anklicken oder mit Mausrad und Fingern zoomen, ziehen zum Verschieben</p>
+  </div>
+  <aside id="panel" aria-live="polite"></aside>
+</div>
+<script>
+const D=/*DATA*/;
+const N=D.names;
+// Texte der Seitenleiste. sw = Farbe des Kästchens in der Liste.
+const P=[
+ {id:'rabenwacht',grp:'stadt',sw:'#7a3b2e',name:'Rabenwacht',sub:'Burg und Flussstadt am Felsenpass',
+  facts:[['Gebäude',"rund 1'070"],['Einwohner vor dem Krieg',"rund 6'800"]],
+  text:['Die Stadt liegt am Nordufer der Grauach, die Burg steht östlich davon auf dem Rabenfels. Rabenbrücke und Fischersteg führen nach Überwasser mit dem Hafen «die Lände». Dort werden die Waren vom Pass auf die Kähne umgeladen.'],
+  note:'Neue Lage: näher am Sturmgebiet. Die Grauach kommt rund 2 km östlich der Burg aus dem Sturmgebiet. Die Passstrasse führt vom Passtor nach Norden, die Landstrasse nach Dunmar über die Rabenbrücke nach Südwesten.',
+  links:[['Beschreibung von Rabenwacht','https://claude.ai/artifact/PR7sZbWeYyAkxPg1PwaZFz']]},
+ {id:'wasserstadt',grp:'stadt',sw:'#8fa3b5',name:N.stadt,sub:'Stadt am Wasser',
+  facts:[['Gebäude','rund 920'],['Einwohner vor dem Krieg',"rund 5'900"]],
+  text:['Unterhalb von Rabenwacht teilt sich die Grauach am «Bug» in fünf Arme, die «Fäden». Auf den Inseln dazwischen steht die Stadt, verbunden durch Stege und Brücken. Am Bug wacht die Wasserburg Veshmar. Das Viertel «Die Stelzen» steht auf Pfählen im '+N.see+'. Die Stadt ist etwas kleiner als Rabenwacht.'],
+  note:'Der Stadtname ist entschieden. Der Stadtplan und die übrigen Namen sind Vorschläge aus dem Entwurf der Stadt.',
+  links:[['Beschreibung von '+N.stadt,'https://claude.ai/artifact/SMeCHLiScAr83z3n5gAYMW']]},
+ {id:'dunmar',grp:'stadt',sw:'#c98d5e',name:'Dunmar',sub:'Hauptstadt von Nordgar',
+  facts:[['Gebäude',"rund 2'500"],['Einwohner vor dem Krieg',"rund 16'600"]],
+  text:['Runde Stadt mit Ringmauer und 24 Türmen. Im Südosten steht die Burg Halvareth auf dem Grauzahn. Die Ysra, ein Bergbach aus den Südbergen, fliesst durch den Osten der Stadt nach Norden.'],
+  note:'Vorschlag: Ab dem Unteren Gitter ist die Ysra als Kanal ausgebaut, die '+N.wasserweg+'. Vor der Nordostmauer liegt ein Hafenbecken, dort werden die Kähne vom See entladen. Im Stadtplan von Dunmar ist das noch nicht eingezeichnet.',
+  links:[['Stadtkarte von Dunmar zum Anklicken','https://claude.ai/artifact/Psj45gKypz5Co5vBGRWhKy'],['Beschreibung von Dunmar','https://claude.ai/artifact/BzozNmajEYvxFGC3MYMnS1']]},
+ {id:'grauach',grp:'land',sw:'#9cc5de',name:'Grauach',sub:'Der grosse Fluss',
+  text:['Die Grauach kommt aus dem Sturmgebiet und fliesst an Rabenwacht vorbei. Dort ist sie 120 m (400 Fuss) breit. In '+N.stadt+' teilt sie sich in fünf Arme und sammelt sich im '+N.see+' wieder. Von dort fliesst sie nach Westen und Süden weiter.']},
+ {id:'see',grp:'land',sw:'#9cc5de',name:N.see,sub:'Kleiner See unterhalb der Flussarme',
+  text:['Alle Arme der Grauach münden in diesen kleinen See. Ein Teil von '+N.stadt+' steht auf Pfählen im Wasser. Am Südufer beginnt die '+N.wasserweg+' nach Dunmar, im Westen fliesst die Grauach weiter.'],
+  note:'Grösse (Vorschlag): '+D.see+'.'},
+ {id:'umfahrung',grp:'land',sw:'#9cc5de',name:N.umfahrung,sub:'Umfahrung für Schiffe',
+  text:['Die Arme in der Stadt sind schmal und überbrückt. Lastkähne nehmen darum den '+N.umfahrung+': Er zweigt am Bug ab, läuft am Ostrand der Stadt entlang und führt in das Hafenbecken am See. Am oberen Eingang liegen eine Kette und die Ochsenschleuse. Er ist gut 1 km lang.']},
+ {id:'wasserweg',grp:'land',sw:'#9cc5de',name:N.wasserweg,sub:'Kanal vom '+N.see+' nach Dunmar',
+  text:['Vom Südufer des Sees führt die '+N.wasserweg+' nach Dunmar. So kommen Waren von Rabenwacht über die Grauach, den '+N.umfahrung+' und den See bis vor die Mauer von Dunmar, ohne auf einen Wagen umgeladen zu werden.'],
+  note:'Vorschlag: Die '+N.wasserweg+' ist der ausgebaute Unterlauf der Ysra, des Bachs, der in Dunmar durch die Stadt fliesst. Das Wasser fliesst von Dunmar zum See. Zurück nach Dunmar werden die Kähne gezogen.'},
+ {id:'felsenpass',grp:'land',sw:'#b5aa98',name:'Felsenpass',sub:'Der Weg nach Veldaren',
+  text:['Der Pass ist der einzige Durchgang zwischen den Bergen im Westen und der Bergkette vor dem Sturmgebiet. Die Passstrasse führt von Rabenwacht hinauf.']},
+ {id:'sturm',grp:'land',sw:'#aebfcd',name:'Sturmgebiet',sub:'Im Nordosten',
+  text:['Das Sturmgebiet liegt im Nordosten hinter einer geschlossenen Bergkette. Es gibt keine Öffnung. Nur die Grauach kommt bei der Sturmklamm aus den Bergen heraus.']},
+];
+P.forEach(p=>p.bbox=D.places[p.id].bbox);
+const map=document.getElementById('map'),panel=document.getElementById('panel'),back=document.getElementById('back'),hint=document.getElementById('hint');
+const MAPW=2000,MAPH=2000,MINW=22;
+let vb=[0,0,MAPW,MAPH],anim=0,cur=null;
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const box=()=>map.getBoundingClientRect();
+function fit(b){
+  const r=box(),ar=(r.width||1)/(r.height||1);let[x,y,w,h]=b;
+  if(w/h<ar){const nw=h*ar;x-=(nw-w)/2;w=nw}else{const nh=w/ar;y-=(nh-h)/2;h=nh}
+  return[x,y,w,h];
+}
+function setVB(v){
+  vb=v;map.setAttribute('viewBox',v.map(n=>n.toFixed(2)).join(' '));
+  const r=box();map.style.setProperty('--u',(v[2]/(r.width||1)).toFixed(4));
+  map.classList.toggle('near',v[2]<300);
+  const full=v[2]>=fit([0,0,MAPW,MAPH])[2]*0.98;
+  back.hidden=full;hint.hidden=!full;
+}
+function clampVB(v){
+  const f=fit([0,0,MAPW,MAPH]);let[x,y,w,h]=v;
+  if(w>f[2]){return f}
+  if(w<MINW){const k=MINW/w;x+=(w-w*k)/2;y+=(h-h*k)/2;w*=k;h*=k}
+  x=Math.max(f[0],Math.min(f[0]+f[2]-w,x));y=Math.max(f[1],Math.min(f[1]+f[3]-h,y));
+  return[x,y,w,h];
+}
+function zoomTo(t){
+  cancelAnimationFrame(anim);
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches){setVB(t);return}
+  const s=vb.slice(),t0=performance.now(),dur=700;
+  // Breite geometrisch interpolieren, damit das Hineinzoomen gleichmässig wirkt
+  const step=now=>{let k=Math.min(1,(now-t0)/dur);k=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+    const w=s[2]*Math.pow(t[2]/s[2],k),h=s[3]*Math.pow(t[3]/s[3],k);
+    const q=Math.abs(t[2]-s[2])<1e-6?k:(w-s[2])/(t[2]-s[2]);
+    setVB([s[0]+(t[0]-s[0])*q,s[1]+(t[1]-s[1])*q,w,h]);if(k<1)anim=requestAnimationFrame(step)};
+  anim=requestAnimationFrame(step);
+}
+function zoomBy(f,cx,cy){
+  cancelAnimationFrame(anim);
+  const r=box();const px=cx==null?.5:(cx-r.left)/r.width,py=cy==null?.5:(cy-r.top)/r.height;
+  const mx=vb[0]+px*vb[2],my=vb[1]+py*vb[3];
+  const w=vb[2]*f,h=vb[3]*f;
+  setVB(clampVB([mx-px*w,my-py*h,w,h]));
+}
+function overview(){
+  const li=p=>`<li><button type="button" data-d="${p.id}"><i class="sw" style="background:${p.sw}"></i><b>${esc(p.name)}</b><span class="wo">${esc(p.sub)}</span></button></li>`;
+  panel.innerHTML=`<h1>Nordgar</h1><p class="sub">Vom Felsenpass bis Dunmar, von oben</p>
+  <p>Die Karte lässt sich bis in die Stadtpläne hineinzoomen. Ein Klick auf eine Stadt oder auf einen Eintrag der Liste springt dorthin.</p>
+  <h2>Die drei Städte</h2><ul class="dl">${P.filter(p=>p.grp==='stadt').map(li).join('')}</ul>
+  <h2>Wasser und Land</h2><ul class="dl">${P.filter(p=>p.grp==='land').map(li).join('')}</ul>
+  <h2>Wege (Vorschlag)</h2><table class="wege">${D.dist.map(d=>`<tr><td>${esc(d[0])}</td><td>${esc(d[1])}</td></tr>`).join('')}</table>
+  <p class="note" style="margin-top:14px">Entwurf. Massstab: Die Karte ist ${D.breite} breit. Massstab und Wege sind Vorschläge.</p>`;
+}
+function detail(p){
+  panel.innerHTML=`<h1>${esc(p.name)}</h1><p class="sub">${esc(p.sub)}</p>
+  ${p.facts?`<dl class="facts">${p.facts.map(f=>`<div><dt>${esc(f[0])}</dt><dd>${esc(f[1])}</dd></div>`).join('')}</dl>`:''}
+  ${p.text.map(t=>`<p>${esc(t)}</p>`).join('')}
+  ${p.note?`<p class="note">${esc(p.note)}</p>`:''}
+  ${p.links?`<div class="links">${p.links.map(l=>`<a href="${l[1]}" target="_blank" rel="noopener">${esc(l[0])} →</a>`).join('')}</div>`:''}
+  ${p.links?'<p style="margin-top:14px;color:var(--muted)">Weiter hineinzoomen zeigt Strassen, Plätze und Namen.</p>':''}`;
+  panel.scrollTop=0;
+}
+function show(id,push){
+  const p=P.find(x=>x.id===id)||null;cur=p;
+  map.querySelectorAll('.hit').forEach(h=>h.classList.toggle('sel',!!p&&h.dataset.d===p.id));
+  if(p){detail(p);const b=p.bbox,m=Math.max(b[2],b[3])*.08;zoomTo(clampVB(fit([b[0]-m,b[1]-m,b[2]+2*m,b[3]+2*m])))}
+  else{overview();zoomTo(fit([0,0,MAPW,MAPH]))}
+  if(push){try{history.replaceState(null,'',p?'#'+p.id:location.pathname+location.search)}catch(e){}}
+}
+// Klickflächen für Städte und See
+const NS='http://www.w3.org/2000/svg',hits=document.createElementNS(NS,'g');
+P.filter(p=>p.grp==='stadt'||p.id==='see').forEach(p=>{
+  const r=document.createElementNS(NS,'rect'),b=p.bbox;
+  r.setAttribute('x',b[0]-8);r.setAttribute('y',b[1]-8);r.setAttribute('width',b[2]+16);r.setAttribute('height',b[3]+16);r.setAttribute('rx',14);
+  r.setAttribute('class','hit');r.dataset.d=p.id;const t=document.createElementNS(NS,'title');t.textContent=p.name;r.appendChild(t);hits.appendChild(r);
+});
+map.appendChild(hits);
+// Ziehen, Mausrad, zwei Finger
+const pts=new Map();let moved=0,pinch=0;
+map.addEventListener('pointerdown',e=>{pts.set(e.pointerId,[e.clientX,e.clientY]);moved=0;cancelAnimationFrame(anim);
+  if(pts.size===2){const a=[...pts.values()];pinch=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1])}});
+map.addEventListener('pointermove',e=>{
+  if(!pts.has(e.pointerId))return;const o=pts.get(e.pointerId),dx=e.clientX-o[0],dy=e.clientY-o[1];pts.set(e.pointerId,[e.clientX,e.clientY]);
+  moved+=Math.abs(dx)+Math.abs(dy);
+  if(moved>6&&!map.classList.contains('drag')){map.classList.add('drag');try{map.setPointerCapture(e.pointerId)}catch(_){}}
+  if(pts.size===1){if(moved>6){const r=box(),k=vb[2]/r.width;setVB(clampVB([vb[0]-dx*k,vb[1]-dy*k,vb[2],vb[3]]))}}
+  else if(pts.size===2){const a=[...pts.values()],d=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]);
+    if(pinch>0&&d>0)zoomBy(pinch/d,(a[0][0]+a[1][0])/2,(a[0][1]+a[1][1])/2);pinch=d}
+});
+const up=e=>{pts.delete(e.pointerId);if(pts.size<2)pinch=0;if(!pts.size)map.classList.remove('drag')};
+map.addEventListener('pointerup',up);map.addEventListener('pointercancel',up);
+map.addEventListener('wheel',e=>{e.preventDefault();zoomBy(Math.exp(e.deltaY*(e.deltaMode?0.05:0.0016)),e.clientX,e.clientY)},{passive:false});
+map.addEventListener('click',e=>{if(moved>6)return;const h=e.target.closest('.hit');if(h)show(h.dataset.d,true)});
+map.addEventListener('dblclick',e=>{if(!e.target.closest('.hit'))zoomBy(.5,e.clientX,e.clientY)});
+document.getElementById('zin').addEventListener('click',()=>{const t=vb.slice();t[0]+=t[2]*.2;t[1]+=t[3]*.2;t[2]*=.6;t[3]*=.6;zoomTo(clampVB(t))});
+document.getElementById('zout').addEventListener('click',()=>{const t=vb.slice();t[0]-=t[2]*.333;t[1]-=t[3]*.333;t[2]*=1.667;t[3]*=1.667;zoomTo(clampVB(t))});
+panel.addEventListener('click',e=>{const b=e.target.closest('button[data-d]');if(b)show(b.dataset.d,true)});
+back.addEventListener('click',()=>show(null,true));
+addEventListener('keydown',e=>{if(e.key==='Escape')show(null,true)});
+addEventListener('hashchange',()=>show(location.hash.slice(1),false));
+addEventListener('resize',()=>setVB(clampVB(fit(vb))));
+map.setAttribute('preserveAspectRatio','xMidYMid meet');
+setVB(fit([0,0,MAPW,MAPH]));
+show(location.hash.slice(1),false);
+</script>
+</body>
+</html>

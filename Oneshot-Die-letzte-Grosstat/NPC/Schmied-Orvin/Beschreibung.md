@@ -13,13 +13,27 @@ Zwerg, knapp 1,40 m gross und fast ebenso breit, Bart mit
 Funkenlöchern, Lederschürze, Unterarme wie Schinken. Redet nicht viel,
 und wenn, dann in Hammerschlägen.
 
-## Die Schmiede
+## Woher er kommt
 
-Was man sieht, wenn man in die Schmiede im Burghof tritt:
+Orvin kommt aus **Dunmar**, aus dem Zwergenviertel Dhur Baran. Die Schmiede der
+Glutfausts steht dort seit Generationen, er hat sie von seinem Vater
+übernommen und der von seinem. Als der Krieg kam, liess er das Feuer zu
+Hause ausgehen und zog als Feldschmied mit dem Heer.
+
+Er hat eine **Tochter**. Orvin wollte, dass sie die Schmiede einmal
+weiterführt, aber sie wollte lieber Bier brauen. Darum ist sie in ein
+Land im Süden ausgewandert und braut dort mit Erfolg. Ab und zu
+schreibt sie ihm einen Brief.
+
+## Die improvisierte Schmiede in Rabenwacht
+
+Orvins eigene Schmiede steht in Dunmar. Das hier ist die improvisierte
+Schmiede im Burghof von Burg Rabenwacht. Was man sieht, wenn man
+eintritt:
 
 <img class="map" src="Karten/20-Orvins-Schmiede-leer.jpg" alt="Orvins Schmiede">
 
-*Orvins Schmiede im Burghof*
+*Orvins improvisierte Schmiede im Burghof von Burg Rabenwacht*
 
 - Das Schmiedefeuer in der Mitte, glühend, dahinter der Blasebalg; die Hitze
   schlägt einem schon an der Tür entgegen.
