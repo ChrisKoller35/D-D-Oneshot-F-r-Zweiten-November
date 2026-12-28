@@ -4,6 +4,8 @@ Entwurf vom 17.12.2026. Noch nicht im Buch, ersetzt die Nordgar-Karte im Buch ni
 
 Stand 21.12.2026: Vor dem Sturmgebiet steht eine geschlossene Bergkette ohne Öffnung, die Grauach kommt bei der Sturmklamm aus den Bergen heraus. Der Durchgang des Felsenpasses liegt etwas weiter links, die Bergkette zwischen Pass und Sturmgebiet ist dicker.
 
+Stand 23.12.2026: Die Passstrasse nach Veldaren liegt nochmals weiter links (oben bei x = 950), der Raum bis zum Sturmgebiet ist mit Bergen gefüllt. Rabenwacht – Felsenpass misst damit rund 9 km statt 8.
+
 - `Gesamtkarte-Skizze.png` / `.svg`: Skizze von oben mit Legende.
 - `Gesamtkarte-anklickbar.html`: zoombare Karte (wie die Dunmar-Karte).
 - `Vorlage-Christoph-Nordgar-neue-Idee.jpg`: Christophs übermalte Nordgar-Karte, nach der die Landschaft gezeichnet ist.

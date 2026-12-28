@@ -125,7 +125,7 @@ Kazzamirs Halle oder beim Umhang mit der schwarzen Faust.
 > *Sag dem Gehörnten, er soll Nordgar halten, so lange es geht. Jeder
 > Tag, den ▓▓▓▓▓▓▓▓▓▓▓▓▓, ist Zeit, die ▓▓▓▓▓*
 >
-> *Wenn es erwacht, wird kein Thron mehr ▓▓▓*
+> *Wenn Vorghazul erwacht, wird kein Thron mehr ▓▓▓*
 >
 > [abgerissen]
 
@@ -136,20 +136,20 @@ Kazzamirs Halle oder beim Umhang mit der schwarzen Faust.
 
 ### Gorum: Das Diebes-Emblem
 
-Die Meuchler der Eisenwacht (Torven, Ilva Kurzschritt, Ruben Tal, Kessa
+Die Meuchler der Eisenwacht (Torven, Ilva Kurzschritt, Ruben Tal, Lorna
 Vorrin, → `NPC/Soldaten-und-Trupp-Eisenwacht/`) sitzen am Fest
 beisammen. Redet Gorum mit ihnen, schlägt ihn jemand vor, aber er muss
 eine kleine Probe bestehen, die am Fest geht (eine davon wählen):
 
 Wer am Tisch sitzt (zur Auswahl): **Torven** (Heddas Sohn), **Ilva
 Kurzschritt** (Halbling, Kletterin), **Ruben Tal** (Messerwerfer, der
-einzige, der redet), **Kessa Vorrin** (Drahtschlinge und Dolch).
+einzige, der redet), **Lorna Vorrin** (Drahtschlinge und Dolch).
 
 - Hauptmann Corvin Rask unbemerkt den Becher vom Tisch stehlen und
   zurückstellen (Fingerfertigkeit gegen Rasks Wahrnehmung).
 - Herausfinden, was Wenzel Brack am Tor in der Tasche trägt, ohne dass
   er es merkt.
-- Hütchenspiel mit Kessa: drei Becher, eine Münze; zweimal richtig, und
+- Hütchenspiel mit Lorna: drei Becher, eine Münze; zweimal richtig, und
   er gilt als einer von ihnen.
 
 Belohnung: ein kleines Emblem der Eisenwacht (Dolch auf schwarzem

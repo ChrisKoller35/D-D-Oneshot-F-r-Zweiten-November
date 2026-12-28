@@ -46,7 +46,7 @@ Rabenwacht liegt im Osten von Nordgar am Fuss des Sturmgebiets, am Nordufer eine
 - **Osten:** der Rabenfels mit der Burg, 350 m (1'150 Fuss) vor der Stadtmauer. Dahinter Hügel und nach rund 2 km (1,2 Meilen) die Felswände des Sturmgebiets. Über ihnen steht fast immer die dunkle Wolkenwand des Sturms.
 - **Süden:** Über die **Rabenbrücke** geht es in die Hafenvorstadt Überwasser und weiter auf der Landstrasse nach Südwesten nach Dunmar, rund 15 km (9 Meilen). Nach 7 km (4,5 Meilen) führt sie an Vellamar vorbei.
 - **Westen:** grünes Land mit Höfen und Wald. Die Grauach fliesst nach Westen und Südwesten ab. Rund 8 km (5 Meilen) flussabwärts teilt sie sich in viele Arme. Dort liegt Vellamar, die zweite Stadt auf dem Wasser. Von dort führt ein Kanal, die Kornader, weiter bis nach Dunmar. Die Uferstrasse am Nordufer führt vom Abendtor zu den Höfen im Westen und nach Vellamar, von dort geht es weiter Richtung Dhurgan.
-- **Norden:** der **Rabenanger**, eine grosse Wiese vor der Mauer, dahinter Äcker und Weiden. Die **Passstrasse** führt vom Passtor durch die Passvorstadt nach Norden zum Felsenpass, rund 8 km (5 Meilen).
+- **Norden:** der **Rabenanger**, eine grosse Wiese vor der Mauer, dahinter Äcker und Weiden. Die **Passstrasse** führt vom Passtor durch die Passvorstadt nach Norden zum Felsenpass, rund 9 km (5,5 Meilen).
 
 Die Entfernungen stammen aus der [Gesamtkarte mit den drei Städten](https://claude.ai/artifact/1JsAHNNh1LipaPQQ7sb71C). Zu Vellamar gibt es ein [eigenes Dokument](https://claude.ai/artifact/SMeCHLiScAr83z3n5gAYMW). Beides sind ebenfalls Entwürfe.
 

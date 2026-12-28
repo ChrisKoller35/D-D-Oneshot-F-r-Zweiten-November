@@ -124,7 +124,7 @@ D_N = E('dunmar', (1000, 0)); D_W = E('dunmar', (0, 1000)); D_S = E('dunmar', (6
 # Anschlusspunkte aus Rabenwacht/Lage-und-Fluss.md
 R_S = E('rabenwacht', (438, 2000)); R_NE = E('rabenwacht', (1214, 0)); R_W = E('rabenwacht', (0, 1215))
 ROAD_MAIN = [D_N, (572, 1560), (610, 1515), (668, 1478), (730, 1400), (790, 1280), (828, 1180), (836, 1135)] + [E('vellamar', p) for p in reversed(H_MAINROAD)] + [(960, 1000), (1050, 940), (1140, 860), (1230, 775), (1303, 714), R_S]
-ROAD_PASS = [R_NE, (1378, 510), (1332, 438), (1258, 358), (1178, 270), (1125, 178), (1085, 85), (1050, -10)]
+ROAD_PASS = [R_NE, (1378, 510), (1328, 440), (1245, 364), (1152, 282), (1070, 195), (1000, 95), (950, -10)]
 ROAD_W = [D_W, (440, 1690), (330, 1665), (232, 1640), (120, 1622), (-10, 1600)]
 ROAD_S = [D_S, (522, 1790), (500, 1890), (492, 2010)]
 ROAD_HW = [E('vellamar', H_WEST), (700, 1000), (560, 962), (400, 930), (250, 900), (-10, 880)]
@@ -191,7 +191,9 @@ def pass_x(y):
     return min(S_PASS, key=lambda q: abs(q[1]-y))[0]
 mts = [m for m in mts if not (m[1] < 300 and m[0] > 600 and (m[0] > pass_x(m[1])-44 or dist_pl(m[:2], S_PASS) < m[2]/2+10))]
 cl = [c for c in cl]
-for z, dens, gap in ((BAND, 1500, 27), (EAST_X, 2000, 32)):
+# Stand 23.12.2026: Pass nochmals weiter links, der Keil zwischen Strasse und Band wird mit Bergen gefuellt
+PASS_E = [(960, -10), (1100, -10), (1160, 140), (1240, 275), (1170, 290), (1078, 198), (1008, 95)]
+for z, dens, gap in ((BAND, 1500, 27), (EAST_X, 2000, 32), (PASS_E, 1500, 27)):
     xs = [q[0] for q in z]; ys = [q[1] for q in z]; tries = got = 0
     target = int(abs(sum(z[i][0]*z[(i+1) % len(z)][1]-z[(i+1) % len(z)][0]*z[i][1] for i in range(len(z))))/2/dens)
     while got < target and tries < 9000:
@@ -254,8 +256,8 @@ while len(fields) < 120 and tries < 9000:
     if any(abs(c[0]-f[4][0]) < (w+f[2])/2+3 and abs(c[1]-f[4][1]) < (h+f[3])/2+3 for f in fields): continue
     fields.append((p[0], p[1], w, h, c, random.choice(['f1', 'f2']), random.uniform(-14, 14)))
 
-fields = [f for f in fields if not (inpoly(f[4], BAND) or inpoly(f[4], EAST_X) or dist_pl(f[4], S_PASS) < 14)]
-trees = [t for t in trees if not (inpoly(t[:2], BAND) or dist_pl(t[:2], S_PASS) < 7)]
+fields = [f for f in fields if not (inpoly(f[4], BAND) or inpoly(f[4], EAST_X) or inpoly(f[4], PASS_E) or dist_pl(f[4], S_PASS) < 14)]
+trees = [t for t in trees if not (inpoly(t[:2], BAND) or inpoly(t[:2], PASS_E) or dist_pl(t[:2], S_PASS) < 7)]
 
 # ---------------------------------------------------------------- SVG
 def build(with_legend):
@@ -274,7 +276,7 @@ def build(with_legend):
     A(f'<path id="tp-g2" d="{smooth([(300, 1395), (360, 1290), (465, 1190), (585, 1118), (690, 1080)])}"/>')
     A(f'<path id="tp-y" d="{smooth([(640, 1508), (692, 1410), (752, 1290), (792, 1190)])}"/>')
     A(f'<path id="tp-r" d="{smooth([(1050, 940), (1140, 860), (1230, 775), (1310, 715)])}"/>')
-    A(f'<path id="tp-p" d="{smooth([(1132, 190), (1182, 274), (1260, 360)])}"/>')
+    A(f'<path id="tp-p" d="{smooth([(1075, 200), (1152, 282), (1242, 362)])}"/>')
     embs = {}
     for name in EMB:
         d, b = embed(name); embs[name] = b; A(d)
@@ -363,13 +365,13 @@ svg:not(.near) .emb text{display:none}
     hr = EMB['vellamar']['rect']
     T('city far', hr[0]-70, hr[1]-34, NAME_STADT.upper()); T('csub far', hr[0]-70, hr[1]-14, NAME_STADT_SUB)
     T('land', 1745, 365, 'STURMGEBIET', 'style="fill:#26323f;stroke:#dfe7ee"')
-    T('land', 930, 150, 'FELSENPASS'); T('land', 1180, 1900, 'SÜDBERGE')
+    T('land', 845, 150, 'FELSENPASS'); T('land', 1180, 1900, 'SÜDBERGE')
     TP('wat', 'tp-g1', 'GRAUACH', -7); TP('wat', 'tp-g2', 'GRAUACH', -9)
     T('wat s far', LAKE_C[0]-36, LAKE_C[1]+52, NAME_SEE, 'style="text-anchor:end"'); T('wat s far', hr[0]+hr[2]-22, hr[1]+hr[3]-38, NAME_UMFAHRUNG, 'style="text-anchor:start"')
     TP('wat s', 'tp-y', NAME_WASSERWEG, -5)
     T('wat s', 1482, 676, 'Sturmklamm')
     TP('rd', 'tp-r', 'Landstrasse', 14); TP('rd', 'tp-p', 'Passstrasse', -5)
-    T('out', 14, 1588, '← nach Dhurgan'); T('out', 512, 1978, '↓ Lichtpass, nach Sildoras'); T('out', 1036, 34, '↑ nach Veldaren', 'style="text-anchor:end"')
+    T('out', 14, 1588, '← nach Dhurgan'); T('out', 512, 1978, '↓ Lichtpass, nach Sildoras'); T('out', 928, 34, '↑ nach Veldaren', 'style="text-anchor:end"')
     A('</g>')
     A('</g>')
     if with_legend:
@@ -439,7 +441,7 @@ if __name__ == '__main__':
         umfahrung=dict(bbox=[826, 1016, 54, 80]),
         wasserweg=dict(bbox=[580, 1090, 260, 540]),
         grauach=dict(bbox=[640, 480, 1000, 700]),
-        felsenpass=dict(bbox=[850, 0, 420, 420]),
+        felsenpass=dict(bbox=[760, 0, 420, 420]),
         sturm=dict(bbox=[1150, 0, 850, 850]),
     )
     data = dict(places=places, dist=DIST, breite=f'{round(MW*M/1000)} km', see='rund 600 m lang und 450 m breit', names=dict(stadt=NAME_STADT, stadtsub=NAME_STADT_SUB, see=NAME_SEE, umfahrung=NAME_UMFAHRUNG, wasserweg=NAME_WASSERWEG))
