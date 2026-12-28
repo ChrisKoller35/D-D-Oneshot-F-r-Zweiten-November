@@ -4,7 +4,7 @@
 - Hauptmann Corvin Rask (Eisenwacht)
 - Torven (Meuchler)
 - Ilva Kurzschritt (Meuchlerin)
-- Kessa Vorrin (Meuchlerin)
+- Lorna Vorrin (Meuchlerin)
 - Ruben Tal (Meuchler)
 - Koch Melle (Siegesfeier)
 - Wenzel Brack (Siegesfeier)
@@ -38,7 +38,7 @@ singt. Hedda vertraut ihm blind.
 - **Torven** – Heddas Sohn (→ `NPC/Marschallin-Hedda/`). Zwanzig, trägt
   ihr altes Kurzschwert.
 - **Ilva Kurzschritt** – Halbling, die Kletterin des Trupps.
-- **Kessa Vorrin** – Mensch, kämpft mit Drahtschlinge und Dolch. Hat
+- **Lorna Vorrin** – Mensch, kämpft mit Drahtschlinge und Dolch. Hat
   in Dunmar als Garrotte-Mörderin für die Krone gearbeitet; niemand hat
   sie je kommen hören.
 - **Ruben Tal** – Mensch, Messerwerfer, der einzige, der redet. War eine

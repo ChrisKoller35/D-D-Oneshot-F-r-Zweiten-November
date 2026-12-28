@@ -1,4 +1,4 @@
-# Rabenwacht: Lage und Fluss (Stand 21.12.2026)
+# Rabenwacht: Lage und Fluss (Stand 23.12.2026)
 
 Kurzfassung für die Threads «Stadt am Wasser» (Vellamar) und «Gesamtkarte». Alles ist Entwurf, nichts davon steht im Buch. Ausführlich: `Rabenwacht.md`, Lesefassung https://claude.ai/artifact/PR7sZbWeYyAkxPg1PwaZFz
 
@@ -30,7 +30,7 @@ Kurzfassung für die Threads «Stadt am Wasser» (Vellamar) und «Gesamtkarte».
 | Hafen | «die Lände» in der Vorstadt Überwasser am Südufer, unterhalb (westlich) der Rabenbrücke |
 | Übergänge | Rabenbrücke (Stein, 5 Bögen, 9 m (30 Fuss) breit, für Wagen), Fischersteg (gedeckter Holzsteg, nur Fussgänger), Fähre in der Fischerau |
 | Schiffe | Flache Lastkähne fahren ab der Lände nur flussabwärts und zurück. Oberhalb der Rabenbrücke fahren nur Fischerboote, dazu kommen Flösse aus den Hangwäldern. Nachts hängen Ketten in den Brückenbögen. |
-| Felsenpass | im Norden (Nordnordwest), Passstrasse ab Passtor, rund 8 km (5 Meilen) |
+| Felsenpass | im Norden (Nordnordwest), Passstrasse ab Passtor, rund 9 km (5,5 Meilen), Stand Gesamtkarte 23.12.2026 |
 | Dunmar | im Südwesten, Landstrasse ab Rabenbrücke durch Überwasser, rund 15 km (9 Meilen). Nach 7 km (4,5 Meilen) führt sie an Vellamar vorbei. |
 | Vellamar (Stadt am Wasser) | flussabwärts im Westsüdwesten, rund 8 km (5 Meilen) auf der Grauach von der Rabenbrücke bis zur Gabelung. Die Uferstrasse am Nordufer führt vom Abendtor dorthin. Von Vellamar geht es auf dem Kanal «Kornader» weiter nach Dunmar. |
 

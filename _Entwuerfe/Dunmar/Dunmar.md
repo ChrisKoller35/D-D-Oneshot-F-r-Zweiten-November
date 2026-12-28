@@ -523,7 +523,7 @@ Die Vesper hat drei Abteilungen, die **drei Schlüssel**. Jeder Schlüssel kennt
 | **Die Feder** | Mitlesen: Briefe öffnen und wieder versiegeln, Handschriften nachmachen, Geheimschriften lösen. | Tibalt Wren, Schreiber im Siegelhaus |
 | **Die Hand** | Handeln: einbrechen, entführen, töten. Nie mehr als sechs Leute. | «Serka» |
 
-Kessa Vorrin von der Eisenwacht war früher eine Hand der Vesper.
+Lorna Vorrin von der Eisenwacht war früher eine Hand der Vesper.
 
 **Für Helden:** Wer in Dunmar etwas herausfindet, das niemand wissen darf, bekommt Besuch von Silas Quent. Er droht nicht. Er bietet Arbeit an.
 
@@ -806,7 +806,7 @@ Silas Quent steht bei «Krone und Hof».
 | --- | --- | --- | --- |
 | **Nerys Talbren** | Wäschemeisterin von Halvareth, das Ohr der Vesper | Mensch, fünfzig, rund, rote Hände, mütterlich. Jede Magd der Burg erzählt ihr alles. | Durch ihre Hände geht die Wäsche des ganzen Hofes. Sie weiss, wer wo geschlafen hat. |
 | **Tibalt Wren** | Schreiber im Siegelhaus, die Feder der Vesper | Mensch, dreissig, blass, kurzsichtig, schreibt jede Handschrift nach, die er einmal gesehen hat. | Öffnet jeden Brief, der durch das Siegelhaus geht, und verschliesst ihn so, dass es niemand merkt. |
-| **«Serka»** | Die Hand der Vesper | Mensch, Alter und Herkunft unbekannt. Wer sie gesehen hat, beschreibt jedes Mal eine andere Frau. | Hat Kessa Vorrin ausgebildet. |
+| **«Serka»** | Die Hand der Vesper | Mensch, Alter und Herkunft unbekannt. Wer sie gesehen hat, beschreibt jedes Mal eine andere Frau. | Hat Lorna Vorrin ausgebildet. |
 
 ### Das Nachtkontor
 
@@ -879,7 +879,7 @@ Fast alles in diesem Dokument ist neu ausgearbeitet. Fest standen vorher nur die
 - Die Horde kam im Sommer bis vor die Tore. Dort hielt das Heer zum ersten Mal stand.
 - König Haldor von Nordgar. Hedda Eisenbrecht wird erst im Krieg Marschallin. Vorher ist sie Hauptmann der Passwache auf Burg Rabenwacht. Der alte Marschall fällt, als Rabenwacht fällt. Im Kampagnenbuch hat er keinen Namen.
 - Im Kampagnenbuch gibt es die Ränge Soldat, Hauptmann und Hauptfrau, Rittmeisterin und Marschallin. Hedda trat mit 16 in die Stadtwache ein und ging mit 20 zum Heer.
-- Kessa Vorrin hat in Dunmar als Garrotte-Mörderin für die Krone gearbeitet. Daraus ist die Vesper entstanden, der stille Dienst der Krone.
+- Lorna Vorrin hat in Dunmar als Garrotte-Mörderin für die Krone gearbeitet. Daraus ist die Vesper entstanden, der stille Dienst der Krone.
 - Nordgar liefert Korn nach Sildoras. Zwerge aus Dhurgan sind alte Nachbarn und Baumeister. Die Greifenstaffel von Rittmeisterin Lenja hat vier Greifen.
 - Milo Klee sucht nach dem Krieg eine Stadt für eine Bäckerei oder ein Wirtshaus.
 - Kein Zusammenfluss zweier Flüsse, kein Hafen.

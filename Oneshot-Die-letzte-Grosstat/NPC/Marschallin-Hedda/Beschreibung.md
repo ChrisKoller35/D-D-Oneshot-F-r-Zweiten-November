@@ -29,12 +29,20 @@ es damals keinen; Veldaren auf der anderen Seite war ein friedlicher
 Nachbar. Gefährlich war der Pass trotzdem: Aus dem Sturmgebiet kamen im
 Winter Bestien bis an die Passstraße und zu den Höfen, und Räuber und
 Schmuggler versuchten es über den Pass. Hedda schützte Karawanen, jagte
-Winterwölfe und räumte Räubernester aus; die Narbe stammt von einem
-Winterwolf, als sie einen eingeschneiten Treck herausholte. Im harten
-Winter, in dem Nordgar die Zwerge von Dhurgan durchfütterte, führte sie
-die Versorgungszüge durch den Schnee, daher kann sie Zwergisch und
-daher kennt Brannok Grauhammer sie. So wurde sie Hauptfrau, dann
-Hauptmann der Passwache auf Burg Rabenwacht.
+Winterwölfe und räumte Räubernester aus.
+
+Im harten Winter, in dem Nordgar die Zwerge von **Dhurgan**
+durchfütterte, schickte das Heer einen ganzen Trupp nach Westen, um die
+Versorgungszüge durch den Schnee zu bringen. Hedda führte ihn. Aus den
+Bergen im Nordwesten kamen **Frostriesen** herunter, die der Hunger
+aus ihren Höhen getrieben hatte, und überfielen den Zug. Ein Wagen
+kippte um. Hedda und **Corvin Rask** hielten mit den Soldaten die
+Riesen auf, bis der Soldat **Gregory** den Wagen wieder auf die Räder
+gedreht hatte. Die Lieferung kam an. Die Narbe stammt von diesem
+Tag, von der Axt eines Frostriesen, die sie nur gestreift hat. Seit
+jenem Winter kann sie Zwergisch, und seither kennt Brannok Grauhammer
+sie. So wurde sie Hauptfrau, dann Hauptmann der Passwache auf Burg
+Rabenwacht.
 
 Marschallin wurde sie erst in diesem Krieg. Als die Horde über
 Veldaren und den Pass kam und Rabenwacht zum ersten Mal fiel, fiel auch

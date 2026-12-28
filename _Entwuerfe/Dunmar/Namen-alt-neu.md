@@ -149,3 +149,9 @@ Die beiden Namen «Samtkragen» und «Elsternhof» haben nicht gefallen. Dazu ko
 | «Samtkragen» im Stand seit dem Krieg (Adel mit unversehrtem Land) | der Hofadel | |
 
 **Neu am 21. Dezember:** der Kronrat; die Goldgarben-Häuser Tarvelle, Ormund, Hestrel und Aldermoor; die fünf freien Bünde (Fackelgänger, Wagenschilde, Wildhut, Kantorei, Arkaneum); die drei Schlüssel der Vesper (Ohr, Feder, Hand); die vier Fahnen der Akademie (Kareth, Ysmar, Dhurak, Solvane); die Ränge Rekrut, Soldat, Rottmeister, Wachtmeister, Fähnrich, Leutnant, Hauptmann, Marschall.
+
+## Nachtrag 24. Dezember 2026
+
+| Alt | Neu | Woher |
+| --- | --- | --- |
+| Kessa Vorrin (Meuchlerin der Eisenwacht) | Lorna Vorrin | Von Christoph im Kampagnenbuch umbenannt, hier nur nachgezogen. |

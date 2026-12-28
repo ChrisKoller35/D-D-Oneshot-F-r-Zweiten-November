@@ -1,6 +1,6 @@
 # Projektstand «Die letzte Großtat» – Übergabe
 
-Stand: 22. Dezember 2026 (Buch Version 160; GitHub main = Version 81, Projektordner ist voraus). Diese Datei ist das Gedächtnis des
+Stand: 27. Dezember 2026 (Buch Version 166; GitHub main = Version 81, Projektordner ist voraus). Diese Datei ist das Gedächtnis des
 Projekts in aufgeräumter Form, damit in einem neuen Chat oder Thread sofort
 weitergearbeitet werden kann. Pro Kapitel steht in Abschnitt 4 eine
 **Stand**-Zeile (fertig / in Arbeit / offen) und darunter **Offen**, also die
@@ -736,6 +736,12 @@ API-Schlüssel sind im neuen Projekt noch nicht hinterlegt (Abschnitt 8).
   V158 (21.12.): **Bruder Gunnar heisst neu Bruder Tahron** (Christoph). Ersetzt in Story Teil 2, Karteikarte Thorns Orden und Das Pergament. Ältere Einträge in dieser Datei nennen noch «Gunnar».
   V159 (21.12.): Stadt **Tantras heisst neu Talantras** (Christoph hat den Namen aus Vorschlägen gewählt). Ältere Einträge nennen noch den alten Namen.
   V160 (22.12.): Seite «Burg Rabenwacht»: Skizze der Stadt am Fluss von oben eingefügt (`Karten/23-Rabenwacht-Stadt-Skizze.png`, Kopie aus `../_Entwuerfe/Rabenwacht/Rabenwacht-Skizze-von-oben.png`, Stand 20.12.; bei neuer Skizze Kopie nachziehen). template.html: alle Kartenbilder (`img.map`) lassen sich per Klick gross anzeigen (1. Klick eingepasst, 2. Klick volle Grösse, 3. Klick/Esc schliesst).
+  V161 (24.12.): Pergament-Handout: letzte Zeile «Wenn es erwacht …» → «Wenn Vorghazul erwacht, wird kein Thron mehr ▓▓▓» (Christoph). Schreibweise «Vorghazul» wie am 21.12. (er schrieb diesmal «Vorgazhul», nachgefragt). Das Handout-BILD `Bilder/Handout-Pergament-Kultisten.png` zeigt noch den alten Text.
+  V162 (24.12.): Meuchlerin **Kessa Vorrin heisst neu Lorna Vorrin** (Christoph: «Kessa» schwer auszusprechen, Name aus Vorschlägen gewählt). Ersetzt in NPC/Soldaten-und-Trupp-Eisenwacht und Story Teil 2. Ältere Einträge nennen noch «Kessa». Der Dunmar-Entwurf (`_Entwuerfe/Dunmar/Dunmar.md`, 3 Stellen) gehört dem Dunmar-Thread.
+  V163 (27.12.): Druide Tom: Abschnitt «Woher er kommt» nach Christophs Angaben (andere Welt; Land, in dem Shadar-Kai und Yuan-Ti zusammen lebten; böse Kreatur HG 20–24 hat politisch die Macht übernommen, Yuan-Ti verbannt, Stadt nur noch Shadar-Kai; Tom reist durch die Welten und sucht starke Zauber bzw. will den Herrscher beseitigen). Dazu Abschnitt «Offen – Vorschläge» (Namen Welt/Land/Stadt, Kreatur, Grund für die Verbannung, Toms Volk), alles noch NICHT entschieden. Platzhalter entfernt, alte Fassung `_to_delete/Tom-Beschreibung-2026-12-27/`.
+  V164 (27.12.): Hedda: Narbe stammt nicht mehr von einem Winterwolf (zu schwach, Christoph). Neu: Im harten Winter führt sie einen ganzen Trupp mit den Versorgungszügen nach Westen zu Dhurgan; Monster kommen aus den Bergen im NORDWESTEN (Sturmgebiet liegt im Osten, Christoph); Vorschlag: hungrige Frostriesen überfallen den Zug, Narbe von einer Frostriesen-Axt. Winterwölfe/Räuber am Felsenpass bleiben. Alte Fassung `_to_delete/Hedda-Beschreibung-2026-12-27/`.
+  V165 (27.12.): Hedda, Versorgungszug nach Dhurgan (Christoph: «passt so»): ergänzt, dass ein Wagen kippte, Hedda und Corvin Rask mit den Soldaten die Monster aufhielten und der Soldat Gregory den Wagen wieder auf die Räder drehte. Frostriesen damit vorerst angenommen.
+  V166 (27.12.): Tom: Stadt heisst **Nyssara** (Christoph; Lesart, da er für Land und Welt/Ebene neue Vorschläge wollte). Neue Namensvorschläge für Welt/Ebene und Land auf Toms Seite. «1 und 3 guter Start»: nachgefragt, ob Kreatur oder Grund gemeint ist.
 - **9.12.2026 (Version 128, Thread «Story, Verbündete und NPC druckbar
   zusammenfassen»):** Drei Druck-Sheets. (1) STORY → «Beide Storys (Druck)»
   (`Story/Story-Druck.md`): Story Gesamt und Story Teil 2 parallel
